@@ -38,6 +38,8 @@ package org.cip4.printtalk;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 import org.cip4.jdflib.util.JDFDate;
 import org.cip4.printtalk.Price.EnumPriceType;
 import org.cip4.printtalk.Price.EnumTaxType;
@@ -49,6 +51,8 @@ import org.junit.jupiter.api.Test;
  */
 public class InvoiceTest extends PrintTalkTestCase
 {
+	private static final Log log = LogFactory.getLog(InvoiceTest.class);
+
 	/**
 	 *
 	 */

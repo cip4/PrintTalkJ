@@ -38,6 +38,8 @@ package org.cip4.printtalk.examples;
 
 import java.io.File;
 
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 import org.cip4.jdflib.core.AttributeName;
 import org.cip4.jdflib.core.VString;
 import org.cip4.jdflib.extensions.AuditPoolHelper;
@@ -57,6 +59,8 @@ import org.junit.jupiter.api.Test;
 
 public class ExampleAppIcs extends PrintTalkTestCase
 {
+	private static final Log log = LogFactory.getLog(ExampleAppIcs.class);
+
 
 	/**
 	 *

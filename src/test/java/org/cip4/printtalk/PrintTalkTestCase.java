@@ -42,6 +42,12 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.LinkOption;
+import java.nio.file.Path;
+import java.time.Instant;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.logging.Log;
@@ -55,6 +61,7 @@ import org.cip4.jdflib.core.JDFParserFactory;
 import org.cip4.jdflib.core.KElement;
 import org.cip4.jdflib.core.XMLDoc;
 import org.cip4.jdflib.core.XMLErrorHandler;
+import org.cip4.jdflib.util.FileUtil;
 import org.cip4.jdflib.util.StringUtil;
 import org.cip4.jdflib.util.UrlUtil;
 import org.cip4.printtalk.builder.PrintTalkBuilder;
@@ -72,19 +79,30 @@ import org.w3c.dom.Node;
  */
 public abstract class PrintTalkTestCase
 {
+	private static final Log log = LogFactory.getLog(PrintTalkTestCase.class);
+	private static final String TEST_PROCESS_DIR_PREFIX = "printtalk-testproc-";
+	private static final long STALE_TEST_DIR_AGE_MILLIS = 60L * 60L * 1000L;
+	private static final AtomicBoolean STALE_CLEANUP_RAN = new AtomicBoolean(false);
+
 	/**
 	 *
 	 */
 	public PrintTalkTestCase()
 	{
 		super();
-		log = LogFactory.getLog(getClass());
 	}
 
 	static protected final String sm_dirTestData = getTestDataDir();
-	static protected final String sm_dirTestDataTemp = sm_dirTestData + "temp" + File.separator;
+	static protected final String sm_dirTestDataTempBase = sm_dirTestData + "temp" + File.separator;
+	private static final String PROCESS_TEMP_DIR_NAME = buildProcessTempDirName();
+	static protected final String sm_dirTestDataTemp = sm_dirTestDataTempBase + PROCESS_TEMP_DIR_NAME + File.separator;
 	protected static final int defaultversion = PrintTalk.getDefaultVersion();
-	protected final Log log;
+
+	static
+	{
+		cleanupStaleProcessTempDirectoriesOnce();
+		prepareProcessTempDir();
+	}
 
 	EnumVersion getXJDFVersion()
 	{
@@ -263,11 +281,76 @@ public abstract class PrintTalkTestCase
 	@BeforeEach
 	public void setUp() throws Exception
 	{
+		prepareProcessTempDir();
 		JDFElement.setLongID(false);
 		JDFAudit.setStaticAgentName("MIS");
 		PrintTalk.setDefaultVersion(-1);
 		JDFAudit.setStaticAgentVersion("Agent " + PrintTalk.getDefaultVersion());
 		PrintTalkBuilderFactory.getTheFactory().setVersion(PrintTalk.getDefaultVersion());
+	}
+
+	static String getTempBaseDirForTest()
+	{
+		return sm_dirTestDataTempBase;
+	}
+
+	static String getProcessDirPrefixForTest()
+	{
+		return TEST_PROCESS_DIR_PREFIX;
+	}
+
+	static void cleanupStaleProcessTempDirectoriesForTest(final Path basePath, final long nowMillis)
+	{
+		cleanupStaleProcessTempDirectories(basePath, nowMillis);
+	}
+
+	private static String buildProcessTempDirName()
+	{
+		final ProcessHandle current = ProcessHandle.current();
+		final long pid = current.pid();
+		final long startMillis = current.info().startInstant().map(Instant::toEpochMilli).orElse(System.currentTimeMillis());
+		return TEST_PROCESS_DIR_PREFIX + pid + "-" + startMillis;
+	}
+
+	private static void prepareProcessTempDir()
+	{
+		final File tempDir = new File(sm_dirTestDataTemp);
+		if (!tempDir.exists() && !tempDir.mkdirs())
+		{
+			log.warn("Could not create test temp directory: " + tempDir.getAbsolutePath());
+		}
+	}
+
+	private static void cleanupStaleProcessTempDirectoriesOnce()
+	{
+		if (STALE_CLEANUP_RAN.compareAndSet(false, true))
+		{
+			cleanupStaleProcessTempDirectories(new File(sm_dirTestDataTempBase).toPath(), System.currentTimeMillis());
+		}
+	}
+
+	private static void cleanupStaleProcessTempDirectories(final Path basePath, final long nowMillis)
+	{
+		if (basePath == null || !Files.isDirectory(basePath, LinkOption.NOFOLLOW_LINKS))
+		{
+			return;
+		}
+		try
+		{
+			final long modified = Files.getLastModifiedTime(basePath, LinkOption.NOFOLLOW_LINKS).toMillis();
+			if (nowMillis - modified <= STALE_TEST_DIR_AGE_MILLIS)
+			{
+				return;
+			}
+			if (!FileUtil.deleteAll(basePath.toFile()) && Files.exists(basePath, LinkOption.NOFOLLOW_LINKS))
+			{
+				log.warn("Failed to delete stale test temp dir base: " + basePath);
+			}
+		}
+		catch (final IOException ex)
+		{
+			log.warn("Could not clean stale temp base directory " + basePath, ex);
+		}
 	}
 
 }

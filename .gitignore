@@ -8,3 +8,6 @@
 .project
 .idea
 *.iml
+
+# Ultralight & root build outputs
+.ultralight/
