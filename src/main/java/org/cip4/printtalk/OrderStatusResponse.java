@@ -47,6 +47,7 @@ import org.cip4.jdflib.resource.JDFMilestone;
 import org.cip4.jdflib.resource.JDFNotification;
 
 /**
+ * Wrapper for the PrintTalk {@code OrderStatusResponse} business object.
  *
  * @author rainer prosi
  * @date Jan 3, 2011
@@ -145,6 +146,15 @@ public class OrderStatusResponse extends BusinessObject
 		final JDFNotification milestoneNotification = getMilestoneNotification(n);
 		final JDFMilestone milestone = milestoneNotification != null ? milestoneNotification.getMilestone() : null;
 		return milestone != null ? milestone.getMilestoneType() : null;
+	}
+
+	/**
+	 * @see AbstractPrintTalk#getAuditPool()
+	 */
+	@Override
+	public AuditPoolHelper getAuditPool()
+	{
+		return super.getAuditPool();
 	}
 
 	/**

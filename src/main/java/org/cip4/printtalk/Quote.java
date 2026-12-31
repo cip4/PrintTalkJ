@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2018 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2026 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -38,6 +38,7 @@ package org.cip4.printtalk;
 
 import java.util.Vector;
 
+import org.cip4.jdflib.core.ElementName;
 import org.cip4.jdflib.core.KElement;
 import org.cip4.jdflib.core.VString;
 import org.cip4.jdflib.extensions.XJDFHelper;
@@ -62,7 +63,16 @@ public class Quote extends AbstractPrintTalk
 	@Deprecated
 	public final static String ATTR_REPLACEID = "ReplaceID";
 	public final static String ATTR_DEVIATIONS = "Deviations";
+	public final static String ATTR_DEVIATIONCAUSE = "DeviationCause";
 	public final static String ATTR_RETURNJDF = "ReturnJDF";
+
+	/**
+	 * PrintTalk 2.x deviation cause values.
+	 */
+	public enum EnumDeviationCause
+	{
+		ContentMismatch, Efficiency, Other, Production, Quality
+	}
 
 	/**
 	 *
@@ -101,7 +111,7 @@ public class Quote extends AbstractPrintTalk
 	 */
 	public boolean getEstimate()
 	{
-		return getAttribute(ATTR_ESTIMATE).equalsIgnoreCase("true") ? true : false;
+		return StringUtil.parseBoolean(getAttribute(ATTR_ESTIMATE), false);
 	}
 
 	/**
@@ -165,7 +175,7 @@ public class Quote extends AbstractPrintTalk
 	 */
 	public boolean getReturnJDF()
 	{
-		return getAttribute(ATTR_RETURNJDF).equalsIgnoreCase("true") ? true : false;
+		return StringUtil.parseBoolean(getAttribute(ATTR_RETURNJDF), false);
 	}
 
 	/**
@@ -251,6 +261,78 @@ public class Quote extends AbstractPrintTalk
 	public VString getDeviations()
 	{
 		return StringUtil.tokenize(getAttribute(ATTR_DEVIATIONS), null, false);
+	}
+
+	/**
+	 * set deviation cause value
+	 *
+	 * @param deviationCause the deviation cause
+	 */
+	public void setDeviationCause(final EnumDeviationCause deviationCause)
+	{
+		setAttribute(ATTR_DEVIATIONCAUSE, deviationCause == null ? null : deviationCause.name());
+	}
+
+	/**
+	 * get deviation cause value
+	 *
+	 * @return the deviation cause; null if missing or invalid
+	 */
+	public EnumDeviationCause getDeviationCause()
+	{
+		try
+		{
+			return EnumDeviationCause.valueOf(getAttribute(ATTR_DEVIATIONCAUSE));
+		}
+		catch (final Exception x)
+		{
+			return null;
+		}
+	}
+
+	/**
+	 * get comment value by index.
+	 *
+	 * @param i comment index (0 or 1)
+	 * @return comment text or null
+	 */
+	public String getComment(final int i)
+	{
+		if (i < 0 || i > 1)
+			throw new IllegalArgumentException("Comment index must be 0 or 1: " + i);
+		if (i == 0)
+			return super.getComment();
+		final KElement e = getXJDFElement(ElementName.COMMENT, i);
+		return e == null ? null : StringUtil.getNonEmpty(e.getText());
+	}
+
+	/**
+	 * set comment value by index.
+	 *
+	 * @param i comment index (0 or 1)
+	 * @param comment the comment text; null/empty removes the selected comment
+	 */
+	public void setComment(final int i, final String comment)
+	{
+		if (i < 0 || i > 1)
+			throw new IllegalArgumentException("Comment index must be 0 or 1: " + i);
+		if (i == 0)
+		{
+			super.setComment(comment);
+			return;
+		}
+		if (StringUtil.isEmpty(comment))
+		{
+			theElement.removeChild(ElementName.COMMENT, getXJDFNamespace(), i);
+		}
+		else
+		{
+			if (getXJDFElement(ElementName.COMMENT, 0) == null)
+			{
+				getCreateXJDFElement(ElementName.COMMENT, 0);
+			}
+			getCreateXJDFElement(ElementName.COMMENT, i).setText(comment);
+		}
 	}
 
 }

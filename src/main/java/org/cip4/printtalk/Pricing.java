@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2019 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2026 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -39,8 +39,10 @@ package org.cip4.printtalk;
 import java.util.Vector;
 
 import org.cip4.jdflib.core.AttributeName;
+import org.cip4.jdflib.core.ElementName;
 import org.cip4.jdflib.core.KElement;
 import org.cip4.jdflib.core.VElement;
+import org.cip4.jdflib.resource.process.JDFContact;
 import org.cip4.jdflib.datatypes.JDFAttributeMap;
 import org.cip4.jdflib.util.StringUtil;
 import org.cip4.printtalk.Price.EnumPriceType;
@@ -91,7 +93,32 @@ public class Pricing extends AbstractPrintTalk
 	 */
 	public Payment getCreatePayment()
 	{
-		return new Payment(getCreateElement(Payment.ELEMENT_PAYMENT));
+		return getCreatePayment(0);
+	}
+
+	/**
+	 * get or create payment element
+	 *
+	 * @param n payment index
+	 * @return payment wrapper
+	 */
+	public Payment getCreatePayment(final int n)
+	{
+		final Payment payment = new Payment(getCreateElement(Payment.ELEMENT_PAYMENT, n));
+		ensureChildElementOrder();
+		return payment;
+	}
+
+	/**
+	 * append payment element
+	 *
+	 * @return payment wrapper
+	 */
+	public Payment appendPayment()
+	{
+		final Payment payment = new Payment(appendElement(Payment.ELEMENT_PAYMENT));
+		ensureChildElementOrder();
+		return payment;
 	}
 
 	/**
@@ -101,8 +128,61 @@ public class Pricing extends AbstractPrintTalk
 	 */
 	public Payment getPayment()
 	{
-		final KElement e = getElement(Payment.ELEMENT_PAYMENT);
+		return getPayment(0);
+	}
+
+	/**
+	 * get payment element
+	 *
+	 * @param n payment index
+	 * @return payment wrapper, null if absent
+	 */
+	public Payment getPayment(final int n)
+	{
+		final KElement e = getElement(Payment.ELEMENT_PAYMENT, n);
 		return e == null ? null : new Payment(e);
+	}
+
+	/**
+	 * get all child payment elements
+	 *
+	 * @return vector of payments, null if none exist
+	 */
+	public Vector<Payment> getPayments()
+	{
+		final VElement v = theElement == null ? null : theElement.getChildElementVector(Payment.ELEMENT_PAYMENT, null);
+		if (v == null || v.isEmpty())
+		{
+			return null;
+		}
+		final Vector<Payment> payments = new Vector<>();
+		for (final KElement e : v)
+		{
+			payments.add(new Payment(e));
+		}
+		return payments;
+	}
+
+	/**
+	 * get or create Contact element
+	 *
+	 * @return Contact wrapper
+	 */
+	public JDFContact getCreateContact()
+	{
+		final JDFContact contact = (JDFContact) getCreateXJDFElement(ElementName.CONTACT, 0);
+		ensureChildElementOrder();
+		return contact;
+	}
+
+	/**
+	 * get Contact element
+	 *
+	 * @return Contact wrapper, null if absent
+	 */
+	public JDFContact getContact()
+	{
+		return (JDFContact) getElement(ElementName.CONTACT);
 	}
 
 	/**
@@ -130,6 +210,7 @@ public class Pricing extends AbstractPrintTalk
 	public Price addPrice(final EnumPriceType priceType, final EnumTaxType taxType, final String description, final double totalprice)
 	{
 		final Price price = new Price(theElement.appendElement(Price.ELEMENT_PRICE));
+		ensureChildElementOrder();
 		price.setDescriptiveName(description);
 		if (totalprice >= 0)
 			price.setPrice(totalprice);
@@ -269,6 +350,35 @@ public class Pricing extends AbstractPrintTalk
 			setCurrency(getDefaultCurrency());
 		}
 		super.cleanUp();
+	}
+
+	private void ensureChildElementOrder()
+	{
+		if (theElement == null)
+		{
+			return;
+		}
+		final VElement payments = theElement.getChildElementVector(Payment.ELEMENT_PAYMENT, null);
+		if (payments != null)
+		{
+			for (final KElement payment : payments)
+			{
+				theElement.appendChild(payment);
+			}
+		}
+		final VElement prices = theElement.getChildElementVector(Price.ELEMENT_PRICE, null);
+		if (prices != null)
+		{
+			for (final KElement price : prices)
+			{
+				theElement.appendChild(price);
+			}
+		}
+		final KElement contact = theElement.getElement(ElementName.CONTACT, null, 0);
+		if (contact != null)
+		{
+			theElement.appendChild(contact);
+		}
 	}
 
 }

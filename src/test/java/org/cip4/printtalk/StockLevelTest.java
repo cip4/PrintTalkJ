@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2014 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2024 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -37,6 +37,10 @@
 package org.cip4.printtalk;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+
+import java.util.Vector;
 
 import org.cip4.jdflib.extensions.XJDFHelper;
 import org.cip4.jdflib.resource.JDFLocation;
@@ -87,6 +91,75 @@ public class StockLevelTest extends PrintTalkTestCase
 		resp.getCreateMasterContract("CID");
 		resp.cleanUp();
 		reparse(resp, false);
+	}
+
+	/**
+	 *
+	 *
+	 */
+	@Test
+	public void testPricingPresentAbsent()
+	{
+		final StockLevelResponse resp = (StockLevelResponse) new PrintTalk().appendRequest(EnumBusinessObject.StockLevelResponse, null);
+		final StockLevel sl = resp.appendStockLevel();
+		assertNull(sl.getPricing());
+		assertNotNull(sl.getCreatePricing());
+		assertNotNull(sl.getPricing());
+	}
+
+	/**
+	 *
+	 *
+	 */
+	@Test
+	public void testContactPresentAbsent()
+	{
+		final StockLevelResponse resp = (StockLevelResponse) new PrintTalk().appendRequest(EnumBusinessObject.StockLevelResponse, null);
+		final StockLevel sl = resp.appendStockLevel();
+		assertNull(sl.getContact());
+		assertNotNull(sl.getCreateContact());
+		assertNotNull(sl.getContact());
+	}
+
+	/**
+	 *
+	 *
+	 */
+	@Test
+	public void testXJDFPresentAbsent()
+	{
+		final StockLevelResponse resp = (StockLevelResponse) new PrintTalk().appendRequest(EnumBusinessObject.StockLevelResponse, null);
+		final StockLevel sl = resp.appendStockLevel();
+		assertNull(sl.getXJDF(0));
+		final XJDFHelper xjdf = new XJDFHelper("j1", null);
+		xjdf.setTypes("Product");
+		sl.setXJDF(xjdf);
+		assertNotNull(sl.getXJDF(0));
+		assertNull(sl.getXJDF(1));
+	}
+
+	/**
+	 *
+	 */
+	@Test
+	public void testGetXJDFs()
+	{
+		final StockLevelResponse resp = (StockLevelResponse) new PrintTalk().appendRequest(EnumBusinessObject.StockLevelResponse, null);
+		final StockLevel sl = resp.appendStockLevel();
+		assertNull(sl.getXJDFs());
+
+		final XJDFHelper xjdf1 = new XJDFHelper("j1", null);
+		xjdf1.setTypes("Product");
+		sl.appendXJDF(xjdf1);
+
+		final XJDFHelper xjdf2 = new XJDFHelper("j2", null);
+		xjdf2.setTypes("Product");
+		sl.appendXJDF(xjdf2);
+
+		final Vector<XJDFHelper> xjdfs = sl.getXJDFs();
+		assertEquals(2, xjdfs.size());
+		assertNotNull(xjdfs.elementAt(0));
+		assertNotNull(xjdfs.elementAt(1));
 	}
 
 }

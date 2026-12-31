@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2019 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2026 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -46,6 +46,7 @@ import org.cip4.jdflib.core.KElement;
 import org.cip4.jdflib.datatypes.JDFAttributeMap;
 import org.cip4.jdflib.resource.process.JDFContact;
 import org.cip4.jdflib.util.JDFDate;
+import org.cip4.jdflib.util.StringUtil;
 
 /**
  * Class represented Payment element.
@@ -62,6 +63,7 @@ public class Payment extends AbstractPrintTalk
 
 	/** */
 	public final static String ATTR_PAYMENT_TYPE = "PaymentType";
+	public final static String ATTR_ISPAID = "IsPaid";
 	public final static String ATTR_PAYMENT_TYPE_DETAILS = "PaymentTypeDetails";
 
 	/** */
@@ -321,6 +323,46 @@ public class Payment extends AbstractPrintTalk
 		{
 			return null;
 		}
+	}
+
+	/**
+	 * get paid status value
+	 *
+	 * @return true if IsPaid is set to true
+	 */
+	public boolean getIsPaid()
+	{
+		return StringUtil.parseBoolean(getAttribute(ATTR_ISPAID), false);
+	}
+
+	/**
+	 * set paid status value
+	 *
+	 * @param isPaid payment status
+	 */
+	public void setIsPaid(final boolean isPaid)
+	{
+		setAttribute(ATTR_ISPAID, isPaid ? "true" : "false");
+	}
+
+	/**
+	 * get payment type details value
+	 *
+	 * @return PaymentTypeDetails attribute
+	 */
+	public String getPaymentTypeDetails()
+	{
+		return getAttribute(ATTR_PAYMENT_TYPE_DETAILS);
+	}
+
+	/**
+	 * set payment type details value
+	 *
+	 * @param paymentTypeDetails PaymentTypeDetails attribute
+	 */
+	public void setPaymentTypeDetails(final String paymentTypeDetails)
+	{
+		setAttribute(ATTR_PAYMENT_TYPE_DETAILS, paymentTypeDetails);
 	}
 
 }

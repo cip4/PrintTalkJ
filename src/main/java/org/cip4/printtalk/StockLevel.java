@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2019 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2024 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -37,19 +37,22 @@
 package org.cip4.printtalk;
 
 import java.util.List;
+import java.util.Vector;
 
 import org.cip4.jdflib.core.AttributeName;
 import org.cip4.jdflib.core.ElementName;
 import org.cip4.jdflib.core.KElement;
 import org.cip4.jdflib.extensions.XJDFConstants;
+import org.cip4.jdflib.extensions.XJDFHelper;
 import org.cip4.jdflib.ifaces.IMatches;
 import org.cip4.jdflib.resource.JDFLocation;
+import org.cip4.jdflib.resource.process.JDFContact;
 import org.cip4.jdflib.util.JDFDuration;
 import org.cip4.jdflib.util.StringUtil;
 import org.cip4.printtalk.StockLevelRequest.EnumAvailability;
 
 /**
- * Class represented StockLevel element.
+ * Wrapper for the PrintTalk {@code StockLevel} element.
  *
  */
 public class StockLevel extends AbstractPrintTalk implements IMatches
@@ -276,6 +279,47 @@ public class StockLevel extends AbstractPrintTalk implements IMatches
 	}
 
 	/**
+	 * get or create the optional pricing child element
+	 *
+	 * @return the pricing wrapper
+	 */
+	public Pricing getCreatePricing()
+	{
+		return new Pricing(getCreateElement(Pricing.ELEMENT_PRICING));
+	}
+
+	/**
+	 * get the optional pricing child element
+	 *
+	 * @return the pricing wrapper or null
+	 */
+	public Pricing getPricing()
+	{
+		final KElement element = getElement(Pricing.ELEMENT_PRICING);
+		return element == null ? null : new Pricing(element);
+	}
+
+	/**
+	 * get or create the optional contact child element
+	 *
+	 * @return the contact element
+	 */
+	public JDFContact getCreateContact()
+	{
+		return (JDFContact) getCreateXJDFElement(ElementName.CONTACT, 0);
+	}
+
+	/**
+	 * get the optional contact child element
+	 *
+	 * @return the contact element or null
+	 */
+	public JDFContact getContact()
+	{
+		return (JDFContact) getElement(ElementName.CONTACT);
+	}
+
+	/**
 	 * get availability value
 	 *
 	 * @return
@@ -293,6 +337,42 @@ public class StockLevel extends AbstractPrintTalk implements IMatches
 	public void setAvailability(final EnumAvailability availability)
 	{
 		setAttribute(StockLevelRequest.ATTR_AVAILABILITY, availability == null ? null : availability.name());
+	}
+
+	/**
+	 * @see AbstractPrintTalk#setXJDF(XJDFHelper)
+	 */
+	@Override
+	public void setXJDF(final XJDFHelper xjdf)
+	{
+		super.setXJDF(xjdf);
+	}
+
+	/**
+	 * @see AbstractPrintTalk#getXJDF(int)
+	 */
+	@Override
+	public XJDFHelper getXJDF(final int i)
+	{
+		return super.getXJDF(i);
+	}
+
+	/**
+	 * @see AbstractPrintTalk#appendXJDF(XJDFHelper)
+	 */
+	@Override
+	public void appendXJDF(final XJDFHelper xjdf)
+	{
+		super.appendXJDF(xjdf);
+	}
+
+	/**
+	 * @see AbstractPrintTalk#getXJDFs()
+	 */
+	@Override
+	public Vector<XJDFHelper> getXJDFs()
+	{
+		return super.getXJDFs();
 	}
 
 }

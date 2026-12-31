@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2023 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2026 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -207,6 +207,20 @@ public class PrintTalkTest extends PrintTalkTestCase
 	{
 		final PrintTalk pt = new PrintTalk();
 		assertEquals(new JDFDate().getTimeInMillis() - pt.getTimestamp().getTimeInMillis(), 6666, 6666);
+	}
+
+	/**
+	 *
+	 */
+	@Test
+	public void testSetTimestamp()
+	{
+		final PrintTalk pt = new PrintTalk();
+		final JDFDate d = new JDFDate();
+		pt.setTimestamp(d);
+		assertEquals(d, pt.getTimestamp());
+		pt.setTimestamp(null);
+		assertNull(pt.getTimestamp());
 	}
 
 	/**

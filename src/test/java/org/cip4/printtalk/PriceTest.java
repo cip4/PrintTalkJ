@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2019 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2026 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -43,6 +43,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.cip4.jdflib.core.XMLDoc;
+import org.cip4.jdflib.core.VString;
 import org.cip4.printtalk.Price.EnumPriceType;
 import org.cip4.printtalk.Price.EnumTaxType;
 import org.junit.jupiter.api.Test;
@@ -222,5 +223,22 @@ public class PriceTest extends PrintTalkTestCase
 		p3.addLineIDRef("L1");
 		p3.addLineIDRef("L2");
 		assertTrue(p3.getLineIDRefs().contains("L1"));
+	}
+
+	/**
+	 *
+	 */
+	@Test
+	public void testItemRefs()
+	{
+		final Pricing p = new Pricing(new XMLDoc("Pricing", null).getRoot());
+		final Price p1 = p.addPrice(EnumPriceType.Product, EnumTaxType.Net, "p1", 20);
+		p1.setItemRefs(new VString("i1 i2"));
+		assertTrue(p1.getItemRefs().contains("i1"));
+		assertTrue(p1.getItemRefs().contains("i2"));
+		p1.addItemRef("i3");
+		p1.addItemRef("i3");
+		assertEquals(3, p1.getItemRefs().size());
+		reparse(p1, defaultversion, false);
 	}
 }

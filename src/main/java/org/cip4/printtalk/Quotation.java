@@ -38,11 +38,11 @@ package org.cip4.printtalk;
 
 import java.util.Vector;
 
-import org.cip4.jdflib.core.JDFConstants;
 import org.cip4.jdflib.core.KElement;
 import org.cip4.jdflib.core.VElement;
 import org.cip4.jdflib.util.ContainerUtil;
 import org.cip4.jdflib.util.JDFDate;
+import org.cip4.jdflib.util.StringUtil;
 
 /**
  * Class represented Quotation business object.
@@ -136,7 +136,7 @@ public class Quotation extends BusinessObject
 	 */
 	public boolean getEstimate()
 	{
-		return JDFConstants.TRUE.equalsIgnoreCase(getAttribute(ATTR_ESTIMATE)) ? true : false;
+		return StringUtil.parseBoolean(getAttribute(ATTR_ESTIMATE), false);
 	}
 
 	/**

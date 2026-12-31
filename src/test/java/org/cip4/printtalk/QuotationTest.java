@@ -38,6 +38,7 @@ package org.cip4.printtalk;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.cip4.printtalk.Price.EnumPriceType;
 import org.cip4.printtalk.Price.EnumTaxType;
@@ -106,6 +107,17 @@ public class QuotationTest extends PrintTalkTestCase
 	{
 		final Quotation req = ((Quotation) new PrintTalk().appendRequest(EnumBusinessObject.Quotation, null));
 		req.setEstimate(false);
+		assertFalse(req.getEstimate());
+	}
+
+	@Test
+	public void testEstimateBooleanAttributeParsing()
+	{
+		final Quotation req = ((Quotation) new PrintTalk().appendRequest(EnumBusinessObject.Quotation, null));
+		assertFalse(req.getEstimate());
+		req.setAttribute(Quotation.ATTR_ESTIMATE, "1");
+		assertTrue(req.getEstimate());
+		req.setAttribute(Quotation.ATTR_ESTIMATE, "0");
 		assertFalse(req.getEstimate());
 	}
 

@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2018 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2026 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -37,7 +37,11 @@
 package org.cip4.printtalk;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import org.cip4.jdflib.core.VString;
 import org.cip4.jdflib.datatypes.JDFIntegerList;
 import org.cip4.jdflib.extensions.XJDFHelper;
 import org.cip4.jdflib.util.JDFDate;
@@ -149,6 +153,32 @@ public class RFQTest extends PrintTalkTestCase
 		assertEquals(amounts, rfq.getAmountPrices());
 		rfq.cleanUp();
 		reparse(rfq, false);
+	}
+
+	/**
+	 *
+	 */
+	@Test
+	public void testQuoteIDs()
+	{
+		final PrintTalk printTalk = new PrintTalk();
+		final RFQ rfq = (RFQ) printTalk.appendRequest(EnumBusinessObject.RFQ, null);
+		final VString quoteIDs = new VString("q1 q2");
+		rfq.setQuoteIDs(quoteIDs);
+		assertEquals(quoteIDs, rfq.getQuoteIDs());
+		rfq.setQuoteIDs(null);
+		assertNull(rfq.getQuoteIDs());
+	}
+
+	@Test
+	public void testEstimateBooleanAttributeParsing()
+	{
+		final RFQ rfq = (RFQ) new PrintTalk().appendRequest(EnumBusinessObject.RFQ, null);
+		assertFalse(rfq.getEstimate());
+		rfq.setAttribute(RFQ.ATTR_ESTIMATE, "1");
+		assertTrue(rfq.getEstimate());
+		rfq.setAttribute(RFQ.ATTR_ESTIMATE, "0");
+		assertFalse(rfq.getEstimate());
 	}
 
 	/**

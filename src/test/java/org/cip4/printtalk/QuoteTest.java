@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2019 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2026 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -37,6 +37,10 @@
 package org.cip4.printtalk;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.cip4.jdflib.core.VString;
 import org.cip4.jdflib.core.XMLDoc;
@@ -94,6 +98,96 @@ public class QuoteTest extends PrintTalkTestCase
 		qs.setDeviations(new VString("DeliveryDate"));
 		assertEquals("DeliveryDate", qs.getDeviations().get(0));
 		reparse(qs, defaultversion, false);
+	}
+
+	@Test
+	public void testBooleanAttributeParsing()
+	{
+		final PrintTalk printTalk = new PrintTalk();
+		final Quote quote = ((Quotation) printTalk.appendRequest(EnumBusinessObject.Quotation, null)).appendQuote();
+		assertFalse(quote.getEstimate());
+		assertFalse(quote.getReturnJDF());
+
+		quote.setAttribute(Quote.ATTR_ESTIMATE, "1");
+		assertTrue(quote.getEstimate());
+		quote.setAttribute(Quote.ATTR_ESTIMATE, "0");
+		assertFalse(quote.getEstimate());
+
+		quote.setAttribute(Quote.ATTR_RETURNJDF, "1");
+		assertTrue(quote.getReturnJDF());
+		quote.setAttribute(Quote.ATTR_RETURNJDF, "0");
+		assertFalse(quote.getReturnJDF());
+	}
+
+	/**
+	 *
+	 */
+	@Test
+	public void testDeviationCause()
+	{
+		final PrintTalk printTalk = new PrintTalk();
+		final Quote qs = ((Quotation) printTalk.appendRequest(EnumBusinessObject.Quotation, null)).appendQuote();
+		assertNull(qs.getDeviationCause());
+		qs.setDeviationCause(Quote.EnumDeviationCause.Production);
+		assertEquals(Quote.EnumDeviationCause.Production, qs.getDeviationCause());
+		qs.setDeviationCause(null);
+		assertNull(qs.getDeviationCause());
+	}
+
+	/**
+	 *
+	 */
+	@Test
+	public void testIndexedComment()
+	{
+		final PrintTalk printTalk = new PrintTalk();
+		final Quote qs = ((Quotation) printTalk.appendRequest(EnumBusinessObject.Quotation, null)).appendQuote();
+		qs.setComment(1, "secondary");
+		assertNull(qs.getComment(0));
+		assertEquals("secondary", qs.getComment(1));
+		qs.setComment(0, "primary");
+		assertEquals("primary", qs.getComment(0));
+		assertEquals("secondary", qs.getComment(1));
+		qs.setComment(1, null);
+		assertNull(qs.getComment(1));
+	}
+
+	/**
+	 *
+	 */
+	@Test
+	public void testIndexedCommentPrimaryExistsFirst()
+	{
+		final PrintTalk printTalk = new PrintTalk();
+		final Quote qs = ((Quotation) printTalk.appendRequest(EnumBusinessObject.Quotation, null)).appendQuote();
+		qs.setComment(0, "primary");
+		qs.setComment(1, "secondary");
+		assertEquals("primary", qs.getComment(0));
+		assertEquals("secondary", qs.getComment(1));
+	}
+
+	/**
+	 *
+	 */
+	@Test
+	public void testGetCommentInvalidIndex()
+	{
+		final PrintTalk printTalk = new PrintTalk();
+		final Quote qs = ((Quotation) printTalk.appendRequest(EnumBusinessObject.Quotation, null)).appendQuote();
+		assertThrows(IllegalArgumentException.class, () -> qs.getComment(-1));
+		assertThrows(IllegalArgumentException.class, () -> qs.getComment(2));
+	}
+
+	/**
+	 *
+	 */
+	@Test
+	public void testSetCommentInvalidIndex()
+	{
+		final PrintTalk printTalk = new PrintTalk();
+		final Quote qs = ((Quotation) printTalk.appendRequest(EnumBusinessObject.Quotation, null)).appendQuote();
+		assertThrows(IllegalArgumentException.class, () -> qs.setComment(-1, "invalid"));
+		assertThrows(IllegalArgumentException.class, () -> qs.setComment(2, "invalid"));
 	}
 
 	/**

@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2019 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2026 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -37,9 +37,12 @@
 package org.cip4.printtalk;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.cip4.jdflib.core.AttributeName;
+import org.cip4.jdflib.core.VString;
 import org.cip4.jdflib.extensions.XJDFHelper;
 import org.cip4.jdflib.node.JDFNode;
 import org.cip4.jdflib.util.JDFDate;
@@ -126,6 +129,32 @@ public class PurchaseOrderTest extends PrintTalkTestCase
 		po.appendXJDF(xjdf);
 		printTalk.cleanUp();
 		reparse(po, false);
+	}
+
+	/**
+	 *
+	 */
+	@Test
+	public void testReturnAudits()
+	{
+		final PrintTalk printTalk = new PrintTalk();
+		final PurchaseOrder po = (PurchaseOrder) printTalk.appendRequest(EnumBusinessObject.PurchaseOrder, null);
+		final VString returnAudits = new VString("ProcessRun Resource AuditPool");
+		po.setReturnAudits(returnAudits);
+		assertEquals(returnAudits, po.getReturnAudits());
+		po.setReturnAudits(null);
+		assertNull(po.getReturnAudits());
+	}
+
+	@Test
+	public void testReturnJDFBooleanAttributeParsing()
+	{
+		final PurchaseOrder po = (PurchaseOrder) new PrintTalk().appendRequest(EnumBusinessObject.PurchaseOrder, null);
+		assertFalse(po.getReturnJDF());
+		po.setAttribute(PurchaseOrder.ATTR_RETURNJDF, "1");
+		assertTrue(po.getReturnJDF());
+		po.setAttribute(PurchaseOrder.ATTR_RETURNJDF, "0");
+		assertFalse(po.getReturnJDF());
 	}
 
 	/**

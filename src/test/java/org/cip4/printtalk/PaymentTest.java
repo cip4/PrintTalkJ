@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2019 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2026 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -37,6 +37,9 @@
 package org.cip4.printtalk;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.cip4.jdflib.core.JDFDoc;
 import org.cip4.jdflib.core.XMLDoc;
@@ -135,6 +138,47 @@ public class PaymentTest extends PrintTalkTestCase
 		p.setPaymentType(EnumPaymentType.Invoice);
 		p.setPayTerm("abcd");
 		assertEquals("abcd", p.getPayTerm());
+		reparse(p, defaultversion, false);
+	}
+
+	/**
+	 *
+	 */
+	@Test
+	public void testIsPaid()
+	{
+		final Payment p = new Payment(new XMLDoc(Payment.ELEMENT_PAYMENT, getPTNamespace()).getRoot());
+		p.setPaymentType(EnumPaymentType.Invoice);
+		assertFalse(p.getIsPaid());
+
+		p.setAttribute(Payment.ATTR_ISPAID, "true");
+		assertTrue(p.getIsPaid());
+		p.setAttribute(Payment.ATTR_ISPAID, "1");
+		assertTrue(p.getIsPaid());
+		p.setAttribute(Payment.ATTR_ISPAID, "false");
+		assertFalse(p.getIsPaid());
+		p.setAttribute(Payment.ATTR_ISPAID, "0");
+		assertFalse(p.getIsPaid());
+
+		p.setIsPaid(true);
+		assertTrue(p.getIsPaid());
+		p.setIsPaid(false);
+		assertFalse(p.getIsPaid());
+		reparse(p, defaultversion, false);
+	}
+
+	/**
+	 *
+	 */
+	@Test
+	public void testPaymentTypeDetails()
+	{
+		final Payment p = new Payment(new XMLDoc(Payment.ELEMENT_PAYMENT, getPTNamespace()).getRoot());
+		p.setPaymentType(EnumPaymentType.Other);
+		p.setPaymentTypeDetails("Special terms");
+		assertEquals("Special terms", p.getPaymentTypeDetails());
+		p.setPaymentTypeDetails(null);
+		assertNull(p.getPaymentTypeDetails());
 		reparse(p, defaultversion, false);
 	}
 

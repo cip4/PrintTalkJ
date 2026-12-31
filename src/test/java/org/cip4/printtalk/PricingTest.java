@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2019 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2026 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -37,8 +37,11 @@
 package org.cip4.printtalk;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.lang.reflect.Method;
 
 import org.cip4.jdflib.core.XMLDoc;
 import org.cip4.printtalk.Price.EnumPriceType;
@@ -144,6 +147,99 @@ public class PricingTest extends PrintTalkTestCase
 		p22.setDropID("d2");
 
 		assertEquals(p22, p.getPricesByType(EnumPriceType.Handling, EnumTaxType.Tax, "d2").get(0));
+		reparse(p, defaultversion, false);
+	}
+
+	/**
+	 *
+	 */
+	@Test
+	public void testPayments()
+	{
+		final Pricing p = new Pricing(new XMLDoc(Pricing.ELEMENT_PRICING, null).getRoot());
+		assertNull(p.getPayments());
+		final Payment p1 = p.getCreatePayment();
+		p1.setPaymentType(Payment.EnumPaymentType.Invoice);
+		final Payment p2 = p.appendPayment();
+		p2.setPaymentType(Payment.EnumPaymentType.CreditCard);
+		p.addPrice(EnumPriceType.Product, EnumTaxType.Gross, "p1", 10);
+		assertEquals(p1, p.getPayment());
+		assertEquals(p2, p.getPayment(1));
+		assertNull(p.getPayment(2));
+		assertEquals(2, p.getPayments().size());
+		reparse(p, defaultversion, false);
+	}
+
+	@Test
+	public void testPaymentsNullRoot()
+	{
+		final Pricing p = new Pricing(null);
+		assertNull(p.getPayments());
+	}
+
+	@Test
+	public void testPricingSequenceWhenAccessorsAreOutOfOrder()
+	{
+		final Pricing p = new Pricing(new XMLDoc(Pricing.ELEMENT_PRICING, null).getRoot());
+		p.getCreateContact();
+		p.addPrice(EnumPriceType.Product, EnumTaxType.Gross, "price1", 10);
+		p.getCreatePayment().setPaymentType(Payment.EnumPaymentType.Invoice);
+		p.appendPayment().setPaymentType(Payment.EnumPaymentType.CreditCard);
+		p.addPrice(EnumPriceType.Product, EnumTaxType.Gross, "price2", 20);
+		final String xml = p.getRoot().getOwnerDocument_KElement().write2String(0);
+		assertTrue(xml.indexOf("<Payment") >= 0);
+		assertTrue(xml.indexOf("<Price") >= 0);
+		assertTrue(xml.indexOf("<Contact") >= 0);
+		assertTrue(xml.indexOf("<Payment") < xml.indexOf("<Price"));
+		assertTrue(xml.lastIndexOf("<Price") < xml.indexOf("<Contact"));
+		reparse(p, defaultversion, false);
+	}
+
+	@Test
+	public void testPricingSequenceWithoutPayments()
+	{
+		final Pricing p = new Pricing(new XMLDoc(Pricing.ELEMENT_PRICING, null).getRoot());
+		p.getCreateContact();
+		p.addPrice(EnumPriceType.Product, EnumTaxType.Gross, "price1", 10);
+		final String xml = p.getRoot().getOwnerDocument_KElement().write2String(0);
+		assertTrue(xml.indexOf("<Price") >= 0);
+		assertTrue(xml.indexOf("<Contact") >= 0);
+		assertTrue(xml.indexOf("<Price") < xml.indexOf("<Contact"));
+		reparse(p, defaultversion, false);
+	}
+
+	@Test
+	public void testPricingSequenceWithoutPrices()
+	{
+		final Pricing p = new Pricing(new XMLDoc(Pricing.ELEMENT_PRICING, null).getRoot());
+		p.getCreateContact();
+		p.getCreatePayment().setPaymentType(Payment.EnumPaymentType.Invoice);
+		final String xml = p.getRoot().getOwnerDocument_KElement().write2String(0);
+		assertTrue(xml.indexOf("<Payment") >= 0);
+		assertTrue(xml.indexOf("<Contact") >= 0);
+		assertTrue(xml.indexOf("<Payment") < xml.indexOf("<Contact"));
+	}
+
+	@Test
+	public void testEnsureChildElementOrderNullRootNoThrow() throws Exception
+	{
+		final Pricing p = new Pricing(null);
+		final Method ensureMethod = Pricing.class.getDeclaredMethod("ensureChildElementOrder");
+		ensureMethod.setAccessible(true);
+		assertDoesNotThrow(() -> ensureMethod.invoke(p));
+	}
+
+	/**
+	 *
+	 */
+	@Test
+	public void testContact()
+	{
+		final Pricing p = new Pricing(new XMLDoc(Pricing.ELEMENT_PRICING, null).getRoot());
+		assertNull(p.getContact());
+		p.getCreateContact().appendAddress().setStreet("Main");
+		p.addPrice(EnumPriceType.Product, EnumTaxType.Gross, "p1", 10);
+		assertTrue(p.getContact() != null);
 		reparse(p, defaultversion, false);
 	}
 

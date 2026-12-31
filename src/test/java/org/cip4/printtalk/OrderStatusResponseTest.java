@@ -124,6 +124,18 @@ public class OrderStatusResponseTest extends PrintTalkTestCase
 	 *
 	 */
 	@Test
+	public void testGetAuditPoolAbsent()
+	{
+		final PrintTalk pt = new PrintTalk();
+		final OrderStatusResponse osResp = (OrderStatusResponse) pt.appendRequest(EnumBusinessObject.OrderStatusResponse, null);
+		assertNull(osResp.getAuditPool());
+	}
+
+	/**
+	 *
+	 *
+	 */
+	@Test
 	public void testAppendRes()
 	{
 		final PrintTalk pt = new PrintTalk();

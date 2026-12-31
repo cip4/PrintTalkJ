@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2021 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2026 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -381,6 +381,17 @@ public class Price extends AbstractPrintTalk
 	public void addItemRef(final String itemRefs)
 	{
 		theElement.appendAttribute(PrintTalkConstants.ItemRefs, itemRefs, null, JDFConstants.BLANK, true);
+	}
+
+	/**
+	 * get the list of ItemRefs
+	 *
+	 * @return tokenized ItemRefs value
+	 */
+	public VString getItemRefs()
+	{
+		final String s = theElement.getAttribute(PrintTalkConstants.ItemRefs, null, null);
+		return StringUtil.tokenize(s, null, false);
 	}
 
 	/**

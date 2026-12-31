@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2019 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2026 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -39,11 +39,12 @@ package org.cip4.printtalk;
 import java.util.Vector;
 
 import org.cip4.jdflib.core.AttributeName;
-import org.cip4.jdflib.core.JDFConstants;
 import org.cip4.jdflib.core.KElement;
+import org.cip4.jdflib.core.VString;
 import org.cip4.jdflib.datatypes.JDFIntegerList;
 import org.cip4.jdflib.extensions.XJDFHelper;
 import org.cip4.jdflib.util.JDFDate;
+import org.cip4.jdflib.util.StringUtil;
 
 /**
  * The CIP4 Software License, Version 1.0
@@ -100,6 +101,8 @@ public class RFQ extends BusinessObject
 	 */
 	@Deprecated
 	public static final String ATTR_REPLACEID = "ReplaceID";
+	/** */
+	public static final String ATTR_QUOTEIDS = "QuoteIDs";
 
 	/**
 	 *
@@ -169,7 +172,7 @@ public class RFQ extends BusinessObject
 	 */
 	public boolean getEstimate()
 	{
-		return JDFConstants.TRUE.equalsIgnoreCase(getAttribute(ATTR_ESTIMATE)) ? true : false;
+		return StringUtil.parseBoolean(getAttribute(ATTR_ESTIMATE), false);
 	}
 
 	/**
@@ -310,6 +313,26 @@ public class RFQ extends BusinessObject
 	public JDFIntegerList getAmountPrices()
 	{
 		return JDFIntegerList.createIntegerList(getAttribute(PrintTalkConstants.AmountPrices));
+	}
+
+	/**
+	 * set quote ids value
+	 *
+	 * @param quoteIDs list of quote ids
+	 */
+	public void setQuoteIDs(final VString quoteIDs)
+	{
+		setAttribute(ATTR_QUOTEIDS, quoteIDs == null ? null : quoteIDs.getString());
+	}
+
+	/**
+	 * get quote ids value
+	 *
+	 * @return list of quote ids
+	 */
+	public VString getQuoteIDs()
+	{
+		return VString.getVString(getAttribute(ATTR_QUOTEIDS), null);
 	}
 
 }

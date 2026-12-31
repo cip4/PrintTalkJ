@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2018 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2026 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -54,6 +54,7 @@ public abstract class BusinessObject extends AbstractPrintTalk
 	public static final String ATTR_BUSINESSID = "BusinessID";
 	public static final String ATTR_CURRENCY = PrintTalkConstants.Currency;
 	public static final String ATTR_EXPIRES = "Expires";
+	public static final String ATTR_RESPONSEPROTOCOL = "ResponseProtocol";
 
 	public enum EnumResult
 	{
@@ -63,6 +64,14 @@ public abstract class BusinessObject extends AbstractPrintTalk
 	public enum EnumUpdateMethod
 	{
 		Add, Replace
+	}
+
+	/**
+	 * PrintTalk response protocol values.
+	 */
+	public enum EnumResponseProtocol
+	{
+		Asynchronous, Unidirectional, Both
 	}
 
 	/**
@@ -246,6 +255,40 @@ public abstract class BusinessObject extends AbstractPrintTalk
 		if (request != null)
 		{
 			request.setNonEmpty(AttributeName.DESCRIPTIVENAME, desc);
+		}
+	}
+
+	/**
+	 * Gets the request-scoped response protocol.
+	 *
+	 * @return the configured response protocol, or null if missing/invalid
+	 */
+	public EnumResponseProtocol getResponseProtocol()
+	{
+		final KElement request = getRequest();
+		if (request == null)
+			return null;
+		try
+		{
+			return EnumResponseProtocol.valueOf(request.getAttribute(ATTR_RESPONSEPROTOCOL));
+		}
+		catch (final Exception x)
+		{
+			return null;
+		}
+	}
+
+	/**
+	 * Sets the request-scoped response protocol.
+	 *
+	 * @param responseProtocol the response protocol to set; null removes the attribute
+	 */
+	public void setResponseProtocol(final EnumResponseProtocol responseProtocol)
+	{
+		final KElement request = getRequest();
+		if (request != null)
+		{
+			request.setNonEmpty(ATTR_RESPONSEPROTOCOL, responseProtocol == null ? null : responseProtocol.name());
 		}
 	}
 

@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2019 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2026 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -39,8 +39,10 @@ package org.cip4.printtalk;
 import java.util.Vector;
 
 import org.cip4.jdflib.core.KElement;
+import org.cip4.jdflib.core.VString;
 import org.cip4.jdflib.extensions.XJDFHelper;
 import org.cip4.jdflib.util.JDFDate;
+import org.cip4.jdflib.util.StringUtil;
 
 /**
  * Class represented PurchaseOrder business object.
@@ -61,6 +63,8 @@ public class PurchaseOrder extends BusinessObject
 	public final static String ATTR_REPLACEID = "ReplaceID";
 	/** */
 	public final static String ATTR_RETURNJDF = "ReturnJDF";
+	/** */
+	public final static String ATTR_RETURNAUDITS = "ReturnAudits";
 
 	/**
 	 * get or create MasterContract element
@@ -230,7 +234,7 @@ public class PurchaseOrder extends BusinessObject
 	 */
 	public boolean getReturnJDF()
 	{
-		return getAttribute(ATTR_RETURNJDF).equalsIgnoreCase("true") ? true : false;
+		return StringUtil.parseBoolean(getAttribute(ATTR_RETURNJDF), false);
 	}
 
 	/**
@@ -241,6 +245,26 @@ public class PurchaseOrder extends BusinessObject
 	public void setReturnJDF(final boolean b)
 	{
 		setAttribute(ATTR_RETURNJDF, b ? "true" : "false");
+	}
+
+	/**
+	 * get return audits value
+	 *
+	 * @return list of return audit names
+	 */
+	public VString getReturnAudits()
+	{
+		return VString.getVString(getAttribute(ATTR_RETURNAUDITS), null);
+	}
+
+	/**
+	 * set return audits value
+	 *
+	 * @param returnAudits list of return audit names
+	 */
+	public void setReturnAudits(final VString returnAudits)
+	{
+		setAttribute(ATTR_RETURNAUDITS, returnAudits == null ? null : returnAudits.getString());
 	}
 
 	/**
