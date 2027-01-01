@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2016 The International Cooperation for the Integration of
+ * Copyright (c) 2001-2026 The International Cooperation for the Integration of
  * Processes in  Prepress, Press and Postpress (CIP4).  All rights
  * reserved.
  *
@@ -72,18 +72,17 @@ import org.cip4.jdflib.core.KElement;
 import org.cip4.jdflib.util.NumberFormatter;
 
 /**
- *
- * @author rainer prosi
- * @date Jan 3, 2011
+ * Wrapper for the PrintTalk {@code Additional} price component element.
  */
 public class Additional extends AbstractPrintTalk
 {
-	/** */
+	/** Local name of this element. */
 	public final static String ELEMENT_Additional = "Additional";
 
 	/**
+	 * Creates an additional price component wrapper.
 	 *
-	 * @param theElement
+	 * @param theElement element to wrap
 	 */
 	public Additional(final KElement theElement)
 	{
@@ -92,7 +91,8 @@ public class Additional extends AbstractPrintTalk
 
 	/**
 	 * set the price
-	 * @param price
+	 *
+	 * @param price additional price amount
 	 */
 	public void setPrice(final double price)
 	{
@@ -111,7 +111,8 @@ public class Additional extends AbstractPrintTalk
 
 	/**
 	 * set amount
-	 * @param amount
+	 *
+	 * @param amount additional quantity amount
 	 */
 	public void setAmount(final double amount)
 	{
@@ -129,7 +130,8 @@ public class Additional extends AbstractPrintTalk
 
 	/**
 	 * set amount
-	 * @param amount
+	 *
+	 * @param amount base quantity amount
 	 */
 	public void setBaseAmount(final double amount)
 	{
@@ -147,7 +149,8 @@ public class Additional extends AbstractPrintTalk
 
 	/**
 	 * set amount
-	 * @param amount
+	 *
+	 * @param amount base price value
 	 */
 	public void setBasePrice(final double amount)
 	{

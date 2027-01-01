@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2017 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2026 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -42,11 +42,7 @@ import org.cip4.jdflib.extensions.XJDFHelper;
 import org.cip4.jdflib.util.JDFDate;
 
 /**
- * Class represented Invoice business object.
- *
- * @author rainer prosi
- * @date Jan 3, 2011
- * @since PrintTalk 1.3
+ * Wrapper for the PrintTalk {@code Invoice} business object.
  */
 public class Invoice extends BusinessObject
 {
@@ -57,7 +53,7 @@ public class Invoice extends BusinessObject
 	 * get or create MasterContract element
 	 *
 	 * @param contractID the new contractID
-	 * @return
+	 * @return value
 	 */
 	@Override
 	public MasterContract getCreateMasterContract(final String contractID)
@@ -69,7 +65,7 @@ public class Invoice extends BusinessObject
 	 * get the existing MasterContract element
 	 *
 	 *
-	 * @return
+	 * @return value
 	 */
 	@Override
 	public MasterContract getMasterContract()
@@ -88,7 +84,7 @@ public class Invoice extends BusinessObject
 
 	/**
 	 *
-	 * @param theElement
+	 * @param theElement parameter value
 	 */
 	public Invoice(final KElement theElement)
 	{
@@ -98,7 +94,7 @@ public class Invoice extends BusinessObject
 	/**
 	 * get currency value
 	 *
-	 * @return
+	 * @return value
 	 */
 	public String getCurrency()
 	{
@@ -108,7 +104,7 @@ public class Invoice extends BusinessObject
 	/**
 	 * set currency value
 	 *
-	 * @param currency
+	 * @param currency parameter value
 	 */
 	public void setCurrency(final String currency)
 	{
@@ -128,7 +124,7 @@ public class Invoice extends BusinessObject
 	/**
 	 * get expires value
 	 *
-	 * @return
+	 * @return value
 	 * @deprecated use getDueDate
 	 */
 	@Deprecated
@@ -140,7 +136,7 @@ public class Invoice extends BusinessObject
 	/**
 	 * get expires value
 	 *
-	 * @return
+	 * @return value
 	 */
 	public JDFDate getDueDate()
 	{
@@ -152,7 +148,7 @@ public class Invoice extends BusinessObject
 	/**
 	 * set expires value
 	 *
-	 * @param expires
+	 * @param expires parameter value
 	 */
 	public void setDueDate(final JDFDate expires)
 	{
@@ -162,7 +158,7 @@ public class Invoice extends BusinessObject
 	/**
 	 * set expires value
 	 *
-	 * @param expires
+	 * @param expires parameter value
 	 * @deprecated use setDueDate
 	 */
 	@Deprecated
@@ -174,7 +170,7 @@ public class Invoice extends BusinessObject
 	/**
 	 * set the expires dates
 	 *
-	 * @param i
+	 * @param days number of days from now
 	 */
 	public void setDueDate(final int days)
 	{
@@ -184,7 +180,7 @@ public class Invoice extends BusinessObject
 	/**
 	 * create pricing element
 	 *
-	 * @return
+	 * @return value
 	 */
 	public Pricing getCreatePricing()
 	{
@@ -194,7 +190,7 @@ public class Invoice extends BusinessObject
 	/**
 	 * get pricing element
 	 *
-	 * @return
+	 * @return value
 	 */
 	public Pricing getPricing()
 	{

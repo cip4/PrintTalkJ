@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2024 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2026 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -50,14 +50,13 @@ import org.cip4.jdflib.resource.JDFNotification;
  * Wrapper for the PrintTalk {@code OrderStatusResponse} business object.
  *
  * @author rainer prosi
- * @date Jan 3, 2011
  */
 public class OrderStatusResponse extends BusinessObject
 {
 
 	/**
 	 *
-	 * @param theElement
+	 * @param theElement parameter value
 	 */
 	public OrderStatusResponse(final KElement theElement)
 	{
@@ -69,8 +68,9 @@ public class OrderStatusResponse extends BusinessObject
 	 *
 	 * set a milestone
 	 *
-	 * @param jobID
-	 * @param milestone
+	 * @param jobID parameter value
+	 * @param milestone parameter value
+	 * @return created notification entry
 	 */
 	public JDFNotification setMilestone(final String jobID, final String milestone)
 	{
@@ -90,8 +90,9 @@ public class OrderStatusResponse extends BusinessObject
 	 *
 	 * set a milestone
 	 *
-	 * @param jobID
-	 * @param milestone
+	 * @param jobID parameter value
+	 * @param resName resource name
+	 * @return created resource-audit helper
 	 */
 	public AuditResourceHelper appendResourceAudit(final String jobID, final String resName)
 	{
@@ -106,7 +107,7 @@ public class OrderStatusResponse extends BusinessObject
 	/**
 	 * get job id ref value
 	 *
-	 * @return
+	 * @return value
 	 */
 	public String getJobIDRef()
 	{
@@ -116,7 +117,7 @@ public class OrderStatusResponse extends BusinessObject
 	/**
 	 * set job id ref value
 	 *
-	 * @param s
+	 * @param s parameter value
 	 */
 	public void setJobIDRef(final String s)
 	{
@@ -128,7 +129,7 @@ public class OrderStatusResponse extends BusinessObject
 	 *
 	 * set a milestone
 	 *
-	 * @param nSkip
+	 * @param nSkip parameter value
 	 * @return the matching milestone notification parent element - null if it does not exist
 	 */
 	public JDFNotification getMilestoneNotification(final int nSkip)
@@ -138,8 +139,8 @@ public class OrderStatusResponse extends BusinessObject
 
 	/**
 	 *
-	 * @param n
-	 * @return
+	 * @param n parameter value
+	 * @return value
 	 */
 	public String getMilestoneName(final int n)
 	{
@@ -178,6 +179,11 @@ public class OrderStatusResponse extends BusinessObject
 		super.cleanUp();
 	}
 
+	/**
+	 * Replaces the existing audit pool with the supplied helper root.
+	 *
+	 * @param ap audit-pool helper
+	 */
 	public void setAuditPool(final AuditPoolHelper ap)
 	{
 		final KElement ape = ap == null ? null : ap.getRoot();

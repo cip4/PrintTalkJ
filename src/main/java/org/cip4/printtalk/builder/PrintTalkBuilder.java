@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2024 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2026 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -46,17 +46,31 @@ import org.cip4.printtalk.PrintTalk;
 import org.cip4.printtalk.PrintTalk.EnumBusinessObject;
 import org.cip4.printtalk.PurchaseOrder;
 
+/**
+ * Stateful builder for creating a {@link PrintTalk} message with common header credentials and an
+ * optional business object payload.
+ */
 public class PrintTalkBuilder
 {
 	int version;
 	String customerID;
 	String userAgent;
 
+	/**
+	 * Returns the user-agent text written to existing {@code From}/{@code Sender} headers.
+	 *
+	 * @return configured user-agent value
+	 */
 	public String getUserAgent()
 	{
 		return userAgent;
 	}
 
+	/**
+	 * Sets the user-agent text written to existing {@code From}/{@code Sender} headers.
+	 *
+	 * @param userAgent user-agent string
+	 */
 	public void setUserAgent(final String userAgent)
 	{
 		this.userAgent = userAgent;
@@ -72,11 +86,21 @@ public class PrintTalkBuilder
 	boolean wantSender;
 	VString icsVersions;
 
+	/**
+	 * Returns ICS versions written to {@code PrintTalk/@ICSVersions}.
+	 *
+	 * @return configured ICS versions
+	 */
 	public VString getIcsVersions()
 	{
 		return icsVersions;
 	}
 
+	/**
+	 * Sets ICS versions written to {@code PrintTalk/@ICSVersions}.
+	 *
+	 * @param icsVersions list of ICS version tokens
+	 */
 	public void setIcsVersions(final VString icsVersions)
 	{
 		this.icsVersions = icsVersions;
@@ -91,7 +115,8 @@ public class PrintTalkBuilder
 	}
 
 	/**
-	 * @param version the version to set 20=2.0 etc
+	 * @param major major version number (for example 2)
+	 * @param minor minor version number (for example 2)
 	 */
 	public void setVersion(final int major, final int minor)
 	{
@@ -100,7 +125,7 @@ public class PrintTalkBuilder
 
 	/**
 	 *
-	 * @param factory
+	 * @param factory parameter value
 	 */
 	PrintTalkBuilder(final PrintTalkBuilder factory)
 	{
@@ -154,8 +179,9 @@ public class PrintTalkBuilder
 	}
 
 	/**
+	 * Builds a new PrintTalk document from the current builder state.
 	 *
-	 * @return
+	 * @return new PrintTalk wrapper
 	 */
 	public PrintTalk getPrintTalk()
 	{
@@ -182,7 +208,7 @@ public class PrintTalkBuilder
 
 	/**
 	 *
-	 * @param pt
+	 * @param pt parameter value
 	 */
 	void setCredentials(final PrintTalk pt)
 	{
@@ -257,7 +283,7 @@ public class PrintTalkBuilder
 	}
 
 	/**
-	 * @param to the fromURL to set
+	 * @param fromURL from-party URL credential value
 	 */
 	public void setFromURL(final String fromURL)
 	{
@@ -265,7 +291,7 @@ public class PrintTalkBuilder
 	}
 
 	/**
-	 * @param to the toURL to set
+	 * @param toURL to-party URL credential value
 	 */
 	public void setToURL(final String toURL)
 	{

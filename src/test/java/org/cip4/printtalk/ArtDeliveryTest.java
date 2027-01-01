@@ -36,12 +36,9 @@
  */
 package org.cip4.printtalk;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import org.cip4.jdflib.extensions.XJDFHelper;
-import org.cip4.printtalk.BusinessObject.EnumUpdateMethod;
-import org.cip4.printtalk.PrintTalk.EnumBusinessObject;
-import org.junit.jupiter.api.Disabled;
+import org.cip4.jdflib.core.KElement;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -56,11 +53,11 @@ public class ArtDeliveryTest extends PrintTalkTestCase
 	 *
 	 */
 	@Test
-	public void testgetPrintTalk()
+	public void testFactoryRejectsArtDeliveryRequestElement()
 	{
 		final PrintTalk printTalk = new PrintTalk();
-		final ArtDeliveryRequest po = (ArtDeliveryRequest) printTalk.appendRequest(EnumBusinessObject.ArtDeliveryRequest, null);
-		assertEquals(printTalk, po.getPrintTalk());
+		final KElement unsupported = printTalk.getCreateElement("ArtDeliveryRequest");
+		assertThrows(IllegalArgumentException.class, () -> BusinessObject.getBusinessObject(unsupported));
 	}
 
 	/**
@@ -68,17 +65,10 @@ public class ArtDeliveryTest extends PrintTalkTestCase
 	 *
 	 */
 	@Test
-	@Disabled
-	public void testValidRequest()
+	public void testGetBusinessObjectRejectsArtDeliveryRequestInRequest()
 	{
 		final PrintTalk printTalk = new PrintTalk();
-		final ArtDeliveryRequest adr = (ArtDeliveryRequest) printTalk.appendRequest(EnumBusinessObject.ArtDeliveryRequest, null);
-		final ArtDelivery createArtDelivery = adr.getCreateArtDelivery(0);
-		createArtDelivery.setUpdateMethod(EnumUpdateMethod.Add);
-		final XJDFHelper xjdf = new XJDFHelper(getXJDFVersion(), "j1");
-		xjdf.setTypes("Product");
-		createArtDelivery.appendXJDF(xjdf);
-		printTalk.cleanUp();
-		reparse(adr, false);
+		printTalk.getCreateElement(PrintTalkConstants.Request).appendElement("ArtDeliveryRequest");
+		assertThrows(IllegalArgumentException.class, () -> printTalk.getBusinessObject());
 	}
 }

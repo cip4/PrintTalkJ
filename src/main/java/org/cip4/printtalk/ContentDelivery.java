@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2019 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2026 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -43,14 +43,13 @@ import org.cip4.jdflib.extensions.XJDFHelper;
 /**
  *
  * @author rainer prosi
- * @date Jan 3, 2011
  */
 public class ContentDelivery extends BusinessObject
 {
 
 	/**
 	 *
-	 * @param theElement
+	 * @param theElement parameter value
 	 */
 	public ContentDelivery(final KElement theElement)
 	{
@@ -77,7 +76,7 @@ public class ContentDelivery extends BusinessObject
 
 	/**
 	 *
-	 * @param m
+	 * @param m parameter value
 	 */
 	public void setUpdateMethod(final EnumUpdateMethod m)
 	{
@@ -87,7 +86,7 @@ public class ContentDelivery extends BusinessObject
 	/**
 	 * get update method value
 	 *
-	 * @return
+	 * @return value
 	 */
 	public EnumUpdateMethod getUpdateMethod()
 	{

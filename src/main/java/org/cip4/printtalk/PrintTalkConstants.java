@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2019 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2026 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -36,6 +36,7 @@
  */
 package org.cip4.printtalk;
 
+/** Shared PrintTalk element and attribute name constants. */
 public class PrintTalkConstants
 {
 	/**
@@ -45,30 +46,46 @@ public class PrintTalkConstants
 	{
 	}
 
+	/** Attribute name {@code AmountPrices}. */
 	public static final String AmountPrices = "AmountPrices";
 
+	/** Attribute name {@code BaseAmount}. */
 	public static final String BaseAmount = "BaseAmount";
+	/** Attribute name {@code BasePrice}. */
 	public static final String BasePrice = "BasePrice";
 
+	/** Element name {@code ContentDelivery}. */
 	public static final String ContentDelivery = "ContentDelivery";
+	/** Attribute name {@code ContractID}. */
 	public static final String ContractID = "ContractID";
+	/** Attribute name {@code Currency}. */
 	public static final String Currency = "Currency";
 
+	/** Element name {@code Header}. */
 	public static final String Header = "Header";
 
+	/** Attribute name {@code ItemRefs}. */
 	public static final String ItemRefs = "ItemRefs";
 
+	/** Element name {@code MasterContract}. */
 	public static final String MasterContract = "MasterContract";
+	/** Attribute name {@code MilestoneAmount}. */
 	public static final String MilestoneAmount = "MilestoneAmount";
 
+	/** Attribute name {@code payloadID}. */
 	public final static String payloadID = "payloadID";
 
+	/** Element name {@code Request}. */
 	public static final String Request = "Request";
+	/** Attribute name {@code ResourceAudit}. */
 	public static final String ResourceAudit = "ResourceAudit";
+	/** Attribute name {@code Result}. */
 	public final static String Result = "Result";
 
+	/** Attribute name {@code timestamp}. */
 	public static final String Timestamp = "timestamp";
 
+	/** Element name {@code UserAgent}. */
 	public static final String UserAgent = "UserAgent";
 
 }

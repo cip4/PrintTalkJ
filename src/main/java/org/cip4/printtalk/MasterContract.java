@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2019 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2026 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -41,14 +41,13 @@ import org.cip4.jdflib.core.KElement;
 /**
  *
  * @author rainer prosi
- * @date Jan 3, 2011
  */
 public class MasterContract extends AbstractPrintTalk
 {
 
 	/**
 	 *
-	 * @param theElement
+	 * @param theElement parameter value
 	 */
 	public MasterContract(final KElement theElement)
 	{
@@ -57,7 +56,7 @@ public class MasterContract extends AbstractPrintTalk
 
 	/**
 	 *
-	 * @param id
+	 * @param id parameter value
 	 */
 	public void setContractID(final String id)
 	{

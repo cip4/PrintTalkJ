@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2013 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2026 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -43,13 +43,12 @@ import org.cip4.jdflib.core.KElement;
  * Class represented OrderStatusRequest business object.
  *
  * @author rainer prosi
- * @date Jan 3, 2011
  */
 public class OrderStatusRequest extends BusinessObject
 {
 	/**
 	 *
-	 * @param theElement
+	 * @param theElement parameter value
 	 */
 	public OrderStatusRequest(final KElement theElement)
 	{
@@ -59,7 +58,7 @@ public class OrderStatusRequest extends BusinessObject
 	/**
 	 * create status request element
 	 *
-	 * @return
+	 * @return value
 	 */
 	public StatusRequest getCreateStatusRequest()
 	{
@@ -69,7 +68,7 @@ public class OrderStatusRequest extends BusinessObject
 	/**
 	 * create status request element
 	 *
-	 * @return
+	 * @return value
 	 */
 	public StatusRequest appendStatusRequest()
 	{
@@ -79,7 +78,8 @@ public class OrderStatusRequest extends BusinessObject
 	/**
 	 * create status request element
 	 *
-	 * @return
+	 * @param n status-request index
+	 * @return value
 	 */
 	public StatusRequest getStatusRequest(final int n)
 	{
@@ -89,7 +89,7 @@ public class OrderStatusRequest extends BusinessObject
 	/**
 	 * get status request element
 	 *
-	 * @return
+	 * @return value
 	 */
 	public StatusRequest getStatusRequest()
 	{
@@ -99,7 +99,7 @@ public class OrderStatusRequest extends BusinessObject
 	/**
 	 * get job id ref value
 	 *
-	 * @return
+	 * @return value
 	 */
 	public boolean isSubscribed()
 	{
@@ -109,7 +109,7 @@ public class OrderStatusRequest extends BusinessObject
 	/**
 	 * set job id ref value
 	 *
-	 * @param s
+	 * @param b subscribed flag
 	 */
 	public void setSubscribed(final boolean b)
 	{

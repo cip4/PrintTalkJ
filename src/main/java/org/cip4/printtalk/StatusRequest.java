@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2019 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2026 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -40,15 +40,14 @@ import org.cip4.jdflib.core.AttributeName;
 import org.cip4.jdflib.core.KElement;
 
 /**
- * Class represented StatusRequest element.
- *
+ * Wrapper for the PrintTalk {@code StatusRequest} element.
  */
 public class StatusRequest extends AbstractPrintTalk
 {
-	/** **/
+	/** Local name of this element. */
 	public final static String ELEMENT_STATUSREQUEST = "StatusRequest";
 
-	/** **/
+	/** Allowed values of {@code MilestoneAmount}. */
 	public static enum EnumResponseDetails
 	{
 		/** **/
@@ -58,20 +57,15 @@ public class StatusRequest extends AbstractPrintTalk
 
 	}
 
-	/**
-	 * @deprecated
-	 */
-	@Deprecated
+	/** Preferred wrapper alias for the {@code MilestoneAmount} attribute. */
 	public final static String ATTR_RESPONSEDETAILS = PrintTalkConstants.MilestoneAmount;
-	/**
-	 * @deprecated
-	 */
-	@Deprecated
+	/** Wrapper alias for the {@code ResourceAudit} attribute. */
 	public final static String ATTR_RETURNAUDITS = PrintTalkConstants.ResourceAudit;
 
 	/**
+	 * Creates a status request wrapper.
 	 *
-	 * @param theElement
+	 * @param theElement element to wrap
 	 */
 	public StatusRequest(final KElement theElement)
 	{
@@ -81,7 +75,7 @@ public class StatusRequest extends AbstractPrintTalk
 	/**
 	 * get job id ref value
 	 *
-	 * @return
+	 * @return value
 	 */
 	public String getJobIDRef()
 	{
@@ -91,7 +85,7 @@ public class StatusRequest extends AbstractPrintTalk
 	/**
 	 * set job id ref value
 	 *
-	 * @param s
+	 * @param s parameter value
 	 */
 	public void setJobIDRef(final String s)
 	{
@@ -99,12 +93,10 @@ public class StatusRequest extends AbstractPrintTalk
 	}
 
 	/**
-	 * get ResponseDetails value
+	 * Returns {@code MilestoneAmount} as enum.
 	 *
-	 * @return
-	 * @deprecated
+	 * @return milestone detail level, or {@code null}
 	 */
-	@Deprecated
 	public EnumResponseDetails getResponseDetails()
 	{
 		final String s = getAttribute(ATTR_RESPONSEDETAILS);
@@ -112,22 +104,19 @@ public class StatusRequest extends AbstractPrintTalk
 	}
 
 	/**
-	 * set ResponseDetails value
+	 * Sets {@code MilestoneAmount}.
 	 *
-	 * @param rd
-	 * @deprecated
+	 * @param rd milestone detail level
 	 */
-	@Deprecated
 	public void setResponseDetails(final EnumResponseDetails rd)
 	{
 		setAttribute(ATTR_RESPONSEDETAILS, rd == null ? null : rd.name());
 	}
 
 	/**
-	 * set ResponseDetails value
+	 * Sets {@code MilestoneAmount}.
 	 *
-	 * @param rd
-	 *
+	 * @param rd milestone detail level
 	 */
 	public void setMilestoneAmount(final EnumResponseDetails rd)
 	{
@@ -135,8 +124,9 @@ public class StatusRequest extends AbstractPrintTalk
 	}
 
 	/**
+	 * Returns {@code MilestoneAmount} as enum.
 	 *
-	 * @return
+	 * @return milestone detail level, or {@code null}
 	 */
 	public EnumResponseDetails getMilestoneAmount()
 	{
@@ -145,10 +135,9 @@ public class StatusRequest extends AbstractPrintTalk
 	}
 
 	/**
-	 * set ResponseDetails value
+	 * Sets {@code ResourceAudit}.
 	 *
-	 * @param resType
-	 *
+	 * @param resType requested resource audit type token
 	 */
 	public void setResourceAudit(final String resType)
 	{
@@ -156,8 +145,9 @@ public class StatusRequest extends AbstractPrintTalk
 	}
 
 	/**
+	 * Returns {@code ResourceAudit}.
 	 *
-	 * @return
+	 * @return requested resource audit type token, or {@code null}
 	 */
 	public String getResourceAudit()
 	{

@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2017 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2026 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -47,17 +47,19 @@ import org.cip4.jdflib.util.ContainerUtil;
 import org.cip4.jdflib.util.StringUtil;
 
 /**
- * Class represented OrderStatusRequest business object.
- *
- * @author rainer prosi
- *
+ * Wrapper for the PrintTalk {@code StockLevelRequest} business object.
  */
 public class StockLevelRequest extends BusinessObject
 {
-	/** **/
+	/** Allowed values of the {@code Availability} filter list. */
 	public static enum EnumAvailability
 	{
-		Available, Deliverable, Undeliverable
+		/** Available now. */
+		Available,
+		/** Deliverable within a production window. */
+		Deliverable,
+		/** Not deliverable. */
+		Undeliverable
 	}
 
 	/** */
@@ -67,7 +69,7 @@ public class StockLevelRequest extends BusinessObject
 
 	/**
 	 *
-	 * @param theElement
+	 * @param theElement parameter value
 	 */
 	public StockLevelRequest(final KElement theElement)
 	{
@@ -78,7 +80,7 @@ public class StockLevelRequest extends BusinessObject
 	 * get or create MasterContract element
 	 *
 	 * @param contractID the new contractID
-	 * @return
+	 * @return value
 	 */
 	@Override
 	public MasterContract getCreateMasterContract(final String contractID)
@@ -90,7 +92,7 @@ public class StockLevelRequest extends BusinessObject
 	 * get the existing MasterContract element
 	 *
 	 *
-	 * @return
+	 * @return value
 	 */
 	@Override
 	public MasterContract getMasterContract()
@@ -99,9 +101,10 @@ public class StockLevelRequest extends BusinessObject
 	}
 
 	/**
+	 * Legacy alias that first reads {@code @ProductID} then falls back to {@code @ExternalID}.
 	 *
-	 * @return
-	 * @deprecated use getExternalID
+	 * @return product identifier filter, or {@code null}
+	 * @deprecated use {@link #getExternalID()}
 	 */
 	@Deprecated
 	public String getProductID()
@@ -113,9 +116,10 @@ public class StockLevelRequest extends BusinessObject
 	}
 
 	/**
+	 * Legacy alias for {@link #setExternalID(String)}.
 	 *
-	 * @param productID
-	 * @deprecated use setExteralID
+	 * @param productID product identifier filter
+	 * @deprecated use {@link #setExternalID(String)}
 	 */
 	@Deprecated
 	public void setProductID(final String productID)
@@ -125,7 +129,7 @@ public class StockLevelRequest extends BusinessObject
 
 	/**
 	 *
-	 * @param productID
+	 * @param productID parameter value
 	 */
 	public void setExternalID(final String productID)
 	{
@@ -134,7 +138,7 @@ public class StockLevelRequest extends BusinessObject
 
 	/**
 	 *
-	 * @return
+	 * @return value
 	 */
 	public String getExternalID()
 	{
@@ -144,7 +148,7 @@ public class StockLevelRequest extends BusinessObject
 	/**
 	 * get currency value
 	 *
-	 * @return
+	 * @return value
 	 */
 	public String getCurrency()
 	{
@@ -154,7 +158,7 @@ public class StockLevelRequest extends BusinessObject
 	/**
 	 * set currency value
 	 *
-	 * @param currency
+	 * @param currency parameter value
 	 */
 	public void setCurrency(final String currency)
 	{
@@ -164,7 +168,7 @@ public class StockLevelRequest extends BusinessObject
 	/**
 	 * get displayPrice value
 	 *
-	 * @return
+	 * @return value
 	 */
 	public boolean getDisplayPrice()
 	{
@@ -174,7 +178,7 @@ public class StockLevelRequest extends BusinessObject
 	/**
 	 * set displayPrice value
 	 *
-	 * @param displayPrice
+	 * @param displayPrice parameter value
 	 */
 	public void setDisplayPrice(final boolean displayPrice)
 	{
@@ -184,7 +188,7 @@ public class StockLevelRequest extends BusinessObject
 	/**
 	 * get displayPrice value
 	 *
-	 * @return
+	 * @return value
 	 */
 	public List<EnumAvailability> getAvailability()
 	{
@@ -203,7 +207,7 @@ public class StockLevelRequest extends BusinessObject
 	/**
 	 * set currency value
 	 *
-	 * @param availability
+	 * @param availability parameter value
 	 */
 	public void setAvailability(final List<EnumAvailability> availability)
 	{
@@ -225,7 +229,7 @@ public class StockLevelRequest extends BusinessObject
 	/**
 	 * set availability value
 	 *
-	 * @param availability
+	 * @param availability parameter value
 	 */
 	public void addAvailability(final EnumAvailability availability)
 	{

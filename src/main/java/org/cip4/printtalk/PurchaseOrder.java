@@ -45,10 +45,7 @@ import org.cip4.jdflib.util.JDFDate;
 import org.cip4.jdflib.util.StringUtil;
 
 /**
- * Class represented PurchaseOrder business object.
- *
- * @author rainer prosi
- * @date Jan 3, 2011
+ * Wrapper for the PrintTalk {@code PurchaseOrder} business object.
  */
 public class PurchaseOrder extends BusinessObject
 {
@@ -61,16 +58,23 @@ public class PurchaseOrder extends BusinessObject
 	 */
 	@Deprecated
 	public final static String ATTR_REPLACEID = "ReplaceID";
-	/** */
+	/** Optional schema attribute for requesting returned JDF payloads. */
 	public final static String ATTR_RETURNJDF = "ReturnJDF";
-	/** */
+	/**
+	 * Optional schema attribute for requesting returned audit types.
+	 *
+	 * <p>
+	 * The supplied XSD defines this attribute, but it is not described in the current 2.2 text
+	 * specification.
+	 * </p>
+	 */
 	public final static String ATTR_RETURNAUDITS = "ReturnAudits";
 
 	/**
 	 * get or create MasterContract element
 	 *
 	 * @param contractID the new contractID
-	 * @return
+	 * @return value
 	 */
 	@Override
 	public MasterContract getCreateMasterContract(final String contractID)
@@ -82,7 +86,7 @@ public class PurchaseOrder extends BusinessObject
 	 * get the existing MasterContract element
 	 *
 	 *
-	 * @return
+	 * @return value
 	 */
 	@Override
 	public MasterContract getMasterContract()
@@ -101,7 +105,7 @@ public class PurchaseOrder extends BusinessObject
 
 	/**
 	 *
-	 * @param theElement
+	 * @param theElement parameter value
 	 */
 	public PurchaseOrder(final KElement theElement)
 	{
@@ -112,7 +116,7 @@ public class PurchaseOrder extends BusinessObject
 	 *
 	 * get the currency value
 	 *
-	 * @return
+	 * @return value
 	 */
 	public String getCurrency()
 	{
@@ -124,7 +128,7 @@ public class PurchaseOrder extends BusinessObject
 	 *
 	 * set the currency value
 	 *
-	 * @param currency
+	 * @param currency parameter value
 	 */
 	public void setCurrency(final String currency)
 	{
@@ -135,7 +139,7 @@ public class PurchaseOrder extends BusinessObject
 	 *
 	 * get the expires value
 	 *
-	 * @return
+	 * @return value
 	 */
 	public JDFDate getExpires()
 	{
@@ -146,7 +150,7 @@ public class PurchaseOrder extends BusinessObject
 	 *
 	 * set the expires value
 	 *
-	 * @param expires
+	 * @param expires parameter value
 	 */
 	public void setExpires(final JDFDate expires)
 	{
@@ -156,7 +160,7 @@ public class PurchaseOrder extends BusinessObject
 	/**
 	 * set the expires dates
 	 *
-	 * @param i
+	 * @param days number of days from now
 	 */
 	public void setExpiresDays(final int days)
 	{
@@ -166,7 +170,7 @@ public class PurchaseOrder extends BusinessObject
 	/**
 	 * get quote id value
 	 *
-	 * @return
+	 * @return value
 	 */
 	public String getQuoteID()
 	{
@@ -176,7 +180,7 @@ public class PurchaseOrder extends BusinessObject
 	/**
 	 * set quote id value
 	 *
-	 * @param s
+	 * @param s parameter value
 	 */
 	public void setQuoteID(final String s)
 	{
@@ -186,7 +190,7 @@ public class PurchaseOrder extends BusinessObject
 	/**
 	 * get reorder id value
 	 *
-	 * @return
+	 * @return value
 	 */
 	public String getReorderID()
 	{
@@ -196,7 +200,7 @@ public class PurchaseOrder extends BusinessObject
 	/**
 	 * set reorder id value
 	 *
-	 * @param s
+	 * @param s parameter value
 	 */
 	public void setReorderID(final String s)
 	{
@@ -206,7 +210,7 @@ public class PurchaseOrder extends BusinessObject
 	/**
 	 * get replace id value
 	 *
-	 * @return
+	 * @return value
 	 * @deprecated
 	 */
 	@Deprecated
@@ -218,7 +222,7 @@ public class PurchaseOrder extends BusinessObject
 	/**
 	 * set replace id value
 	 *
-	 * @param s
+	 * @param s parameter value
 	 * @deprecated
 	 */
 	@Deprecated
@@ -230,7 +234,7 @@ public class PurchaseOrder extends BusinessObject
 	/**
 	 * get return jdf value
 	 *
-	 * @return
+	 * @return value
 	 */
 	public boolean getReturnJDF()
 	{
@@ -240,7 +244,7 @@ public class PurchaseOrder extends BusinessObject
 	/**
 	 * set return jdf value
 	 *
-	 * @param b
+	 * @param b parameter value
 	 */
 	public void setReturnJDF(final boolean b)
 	{
@@ -270,7 +274,7 @@ public class PurchaseOrder extends BusinessObject
 	/**
 	 * get the pricing element
 	 *
-	 * @return
+	 * @return value
 	 */
 	public Pricing getCreatePricing()
 	{
@@ -280,7 +284,7 @@ public class PurchaseOrder extends BusinessObject
 	/**
 	 * get the pricing element
 	 *
-	 * @return
+	 * @return value
 	 */
 	public Pricing getPricing()
 	{

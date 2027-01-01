@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2019 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2026 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -43,16 +43,18 @@ import org.cip4.jdflib.core.VElement;
 import org.cip4.jdflib.util.StringUtil;
 
 /**
- * Class represented OrderStatusRequest business object.
+ * Wrapper for the PrintTalk {@code StockLevelResponse} business object.
  *
- * @author rainer prosi
- *
+ * <p>
+ * This wrapper supports zero, one, or many {@code StockLevel} children. The supplied XSD currently
+ * declares exactly one child, while the specification text describes repeatable entries.
+ * </p>
  */
 public class StockLevelResponse extends BusinessObject
 {
 	/**
 	 *
-	 * @param theElement
+	 * @param theElement parameter value
 	 */
 	public StockLevelResponse(final KElement theElement)
 	{
@@ -63,7 +65,7 @@ public class StockLevelResponse extends BusinessObject
 	 * get or create MasterContract element
 	 *
 	 * @param contractID the new contractID
-	 * @return
+	 * @return value
 	 */
 	@Override
 	public MasterContract getCreateMasterContract(final String contractID)
@@ -75,7 +77,7 @@ public class StockLevelResponse extends BusinessObject
 	 * get the existing MasterContract element
 	 *
 	 *
-	 * @return
+	 * @return value
 	 */
 	@Override
 	public MasterContract getMasterContract()
@@ -95,8 +97,8 @@ public class StockLevelResponse extends BusinessObject
 	/**
 	 * get or create stocklevel element
 	 * 
-	 * @param nSkip
-	 * @return
+	 * @param nSkip parameter value
+	 * @return value
 	 */
 	public StockLevel getStockLevel(final int nSkip)
 	{
@@ -106,7 +108,7 @@ public class StockLevelResponse extends BusinessObject
 	/**
 	 * create stocklevel element
 	 * 
-	 * @return
+	 * @return value
 	 */
 	public StockLevel appendStockLevel()
 	{
@@ -116,7 +118,7 @@ public class StockLevelResponse extends BusinessObject
 	/**
 	 * get vector of stocklevel elements
 	 * 
-	 * @return
+	 * @return value
 	 */
 	public Vector<StockLevel> getStockLevels()
 	{
@@ -147,10 +149,10 @@ public class StockLevelResponse extends BusinessObject
 	}
 
 	/**
-	 * get vector of stocklevel elements
+	 * Returns stock levels matching an external ID filter.
 	 * 
-	 * @param productID regexp that StockLevel/@ProductID should match
-	 * @return the matching list, null if none match
+	 * @param productID pattern checked against {@code StockLevel/@ExternalID}
+	 * @return the matching list, or {@code null} if none match
 	 */
 	public Vector<StockLevel> getStockLevels(String productID)
 	{
@@ -159,10 +161,10 @@ public class StockLevelResponse extends BusinessObject
 	}
 
 	/**
-	 * get vector of stocklevel elements
+	 * Returns stock levels matching a request filter wrapper.
 	 * 
-	 * @param req stockLevelRequest that StockLevel/@ProductID should match
-	 * @return the matching list, null if none match
+	 * @param req request wrapper whose filters are applied by {@link StockLevel#matches(Object)}
+	 * @return the matching list, or {@code null} if none match
 	 */
 	public Vector<StockLevel> getStockLevels(final StockLevelRequest req)
 	{
@@ -172,7 +174,7 @@ public class StockLevelResponse extends BusinessObject
 	/**
 	 * get currency value
 	 *
-	 * @return
+	 * @return value
 	 */
 	public String getCurrency()
 	{
@@ -183,7 +185,7 @@ public class StockLevelResponse extends BusinessObject
 	/**
 	 * set currency value
 	 *
-	 * @param currency
+	 * @param currency parameter value
 	 */
 	public void setCurrency(final String currency)
 	{
@@ -193,7 +195,7 @@ public class StockLevelResponse extends BusinessObject
 	/**
 	 * create pricing element
 	 *
-	 * @return
+	 * @return value
 	 */
 	public Pricing getCreatePricing()
 	{
@@ -203,7 +205,7 @@ public class StockLevelResponse extends BusinessObject
 	/**
 	 * get pricing element
 	 *
-	 * @return
+	 * @return value
 	 */
 	public Pricing getPricing()
 	{

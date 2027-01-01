@@ -48,15 +48,12 @@ import org.cip4.jdflib.util.ContainerUtil;
 import org.cip4.jdflib.util.StringUtil;
 
 /**
- * base class for From To and Sender
- *
- * @author rainer prosi
- * @date Jan 3, 2011
+ * Wrapper for header party elements {@code From}, {@code To}, and {@code Sender}.
  */
 public class HeaderBase extends AbstractPrintTalk
 {
 	/**
-	 * @param header
+	 * @param header parameter value
 	 */
 	public HeaderBase(final KElement header)
 	{
@@ -64,8 +61,8 @@ public class HeaderBase extends AbstractPrintTalk
 	}
 
 	/**
-	 * @param iskip
-	 * @return
+	 * @param iskip parameter value
+	 * @return value
 	 */
 	public Credential getCredential(final int iskip)
 	{
@@ -74,7 +71,7 @@ public class HeaderBase extends AbstractPrintTalk
 	}
 
 	/**
-	 * @return
+	 * @return value
 	 */
 	public String getUserAgent()
 	{
@@ -82,7 +79,7 @@ public class HeaderBase extends AbstractPrintTalk
 	}
 
 	/**
-	 * @param agent
+	 * @param agent parameter value
 	 */
 	public void setUserAgent(final String agent)
 	{
@@ -93,7 +90,8 @@ public class HeaderBase extends AbstractPrintTalk
 	 * set the Identity value of a credential
 	 *
 	 * @param domain   of the credential
-	 * @param identity
+	 * @param identity parameter value
+	 * @return created/updated credential, removed credential, or {@code null}
 	 */
 	public Credential setCredential(final String domain, final String identity)
 	{
@@ -117,8 +115,8 @@ public class HeaderBase extends AbstractPrintTalk
 	}
 
 	/**
-	 * @param domain
-	 * @return
+	 * @param domain parameter value
+	 * @return value
 	 */
 	public Credential getCredential(final String domain)
 	{
@@ -152,8 +150,8 @@ public class HeaderBase extends AbstractPrintTalk
 	}
 
 	/**
-	 * @param domain
-	 * @return
+	 * @param domain parameter value
+	 * @return value
 	 */
 	public Credential removeCredential(final String domain)
 	{
@@ -162,8 +160,8 @@ public class HeaderBase extends AbstractPrintTalk
 	}
 
 	/**
-	 * @param domain
-	 * @return
+	 * @param domain parameter value
+	 * @return value
 	 */
 	public Credential getCreateCredential(final String domain)
 	{
@@ -181,23 +179,20 @@ public class HeaderBase extends AbstractPrintTalk
 		return getCredential(domain);
 	}
 
-	/**
-	 * @author rainer prosi
-	 * @date Oct 28, 2013
-	 */
+	/** Supported header party element names. */
 	public enum EnumHeaderType
 	{
-		/** */
+		/** Originator party. */
 		From,
-		/** */
+		/** Recipient party. */
 		To,
-		/** */
+		/** Technical sending agent. */
 		Sender
 	}
 
 	/**
-	 * @param domain
-	 * @return
+	 * @param domain parameter value
+	 * @return value
 	 */
 	public String getCredentialIdentity(final String domain)
 	{
@@ -206,8 +201,9 @@ public class HeaderBase extends AbstractPrintTalk
 	}
 
 	/**
-	 * @param domain
-	 * @return
+	 * Returns all credential domain/identity pairs as a map.
+	 *
+	 * @return domain-to-identity map, or {@code null} if none exist
 	 */
 	public JDFAttributeMap getCredentialMap()
 	{
@@ -229,6 +225,11 @@ public class HeaderBase extends AbstractPrintTalk
 		return map.isEmpty() ? null : map;
 	}
 
+	/**
+	 * Returns all credentials in this header.
+	 *
+	 * @return credential wrappers, or {@code null} if none exist
+	 */
 	public List<Credential> getCredentials()
 	{
 		final VElement v0 = getCredentialElements();
@@ -251,7 +252,7 @@ public class HeaderBase extends AbstractPrintTalk
 	}
 
 	/**
-	 * @return
+	 * @return value
 	 */
 	public EnumHeaderType getHeaderType()
 	{

@@ -45,9 +45,12 @@ import org.cip4.jdflib.extensions.XJDFHelper;
 import org.cip4.jdflib.util.StringUtil;
 
 /**
- * Class represented Quote element.
+ * Wrapper for the PrintTalk {@code Quote} element.
  *
- * @since PrintTalk 1.3
+ * <p>
+ * The schema allows up to two {@code xjdf:Comment} children; this wrapper exposes indexed access for
+ * index {@code 0} and {@code 1}.
+ * </p>
  */
 public class Quote extends AbstractPrintTalk
 {
@@ -58,12 +61,22 @@ public class Quote extends AbstractPrintTalk
 	/** */
 	public final static String ATTR_QUOTEID = "QuoteID";
 	/**
-	 * @deprecated
-	 * */
+	 * Legacy identifier kept for compatibility with older payloads.
+	 */
 	@Deprecated
 	public final static String ATTR_REPLACEID = "ReplaceID";
+	/** Attribute name {@code Deviations}. */
 	public final static String ATTR_DEVIATIONS = "Deviations";
+	/** Attribute name {@code DeviationCause}. */
 	public final static String ATTR_DEVIATIONCAUSE = "DeviationCause";
+	/**
+	 * Wrapper-only attribute helper.
+	 *
+	 * <p>
+	 * The supplied PrintTalk XSD does not define {@code Quote/@ReturnJDF}; this accessor is retained for
+	 * backward compatibility.
+	 * </p>
+	 */
 	public final static String ATTR_RETURNJDF = "ReturnJDF";
 
 	/**
@@ -71,12 +84,21 @@ public class Quote extends AbstractPrintTalk
 	 */
 	public enum EnumDeviationCause
 	{
-		ContentMismatch, Efficiency, Other, Production, Quality
+		/** Content mismatch. */
+		ContentMismatch,
+		/** Efficiency-driven deviation. */
+		Efficiency,
+		/** Other deviation cause. */
+		Other,
+		/** Production-driven deviation. */
+		Production,
+		/** Quality-driven deviation. */
+		Quality
 	}
 
 	/**
 	 *
-	 * @param theElement
+	 * @param theElement parameter value
 	 */
 	public Quote(final KElement theElement)
 	{
@@ -86,7 +108,7 @@ public class Quote extends AbstractPrintTalk
 	/**
 	 * get currency value
 	 *
-	 * @return
+	 * @return value
 	 */
 	public String getCurrency()
 	{
@@ -97,7 +119,7 @@ public class Quote extends AbstractPrintTalk
 	/**
 	 * set currency value
 	 *
-	 * @param currency
+	 * @param currency parameter value
 	 */
 	public void setCurrency(final String currency)
 	{
@@ -107,7 +129,7 @@ public class Quote extends AbstractPrintTalk
 	/**
 	 * get estimate value
 	 *
-	 * @return
+	 * @return value
 	 */
 	public boolean getEstimate()
 	{
@@ -117,7 +139,7 @@ public class Quote extends AbstractPrintTalk
 	/**
 	 * set estimate value
 	 *
-	 * @param b
+	 * @param b parameter value
 	 */
 	public void setEstimate(final boolean b)
 	{
@@ -127,7 +149,7 @@ public class Quote extends AbstractPrintTalk
 	/**
 	 * get quote id value
 	 *
-	 * @return
+	 * @return value
 	 */
 	public String getQuoteID()
 	{
@@ -137,7 +159,7 @@ public class Quote extends AbstractPrintTalk
 	/**
 	 * set quote id value
 	 *
-	 * @param s
+	 * @param s parameter value
 	 */
 	public void setQuoteID(final String s)
 	{
@@ -147,7 +169,7 @@ public class Quote extends AbstractPrintTalk
 	/**
 	 * get replace id value
 	 *
-	 * @return
+	 * @return value
 	 * @deprecated
 	 */
 	@Deprecated
@@ -159,7 +181,7 @@ public class Quote extends AbstractPrintTalk
 	/**
 	 * set replace id value
 	 *
-	 * @param s
+	 * @param s parameter value
 	 * @deprecated
 	 */
 	@Deprecated
@@ -171,7 +193,7 @@ public class Quote extends AbstractPrintTalk
 	/**
 	 * get return jdf value
 	 *
-	 * @return
+	 * @return value
 	 */
 	public boolean getReturnJDF()
 	{
@@ -181,7 +203,7 @@ public class Quote extends AbstractPrintTalk
 	/**
 	 * set return jdf value
 	 *
-	 * @param b
+	 * @param b parameter value
 	 */
 	public void setReturnJDF(final boolean b)
 	{
@@ -191,7 +213,7 @@ public class Quote extends AbstractPrintTalk
 	/**
 	 * create pricing element
 	 *
-	 * @return
+	 * @return value
 	 */
 	public Pricing getCreatePricing()
 	{
@@ -201,7 +223,7 @@ public class Quote extends AbstractPrintTalk
 	/**
 	 * get pricing element
 	 *
-	 * @return
+	 * @return value
 	 */
 	public Pricing getPricing()
 	{
@@ -246,7 +268,7 @@ public class Quote extends AbstractPrintTalk
 
 	/**
 	 *
-	 * @param deviations
+	 * @param deviations parameter value
 	 */
 	public void setDeviations(final VString deviations)
 	{
@@ -256,7 +278,7 @@ public class Quote extends AbstractPrintTalk
 
 	/**
 	 *
-	 * @return
+	 * @return value
 	 */
 	public VString getDeviations()
 	{

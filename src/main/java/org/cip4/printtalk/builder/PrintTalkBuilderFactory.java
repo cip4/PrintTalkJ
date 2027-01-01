@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2022 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2026 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -39,10 +39,12 @@ package org.cip4.printtalk.builder;
 import org.cip4.printtalk.PrintTalk;
 
 /**
- * the factory is also a builder and provides default values for builder instances
- * 
- * @author prosirai
+ * Singleton builder factory that stores shared default values.
  *
+ * <p>
+ * Each call to {@link #newPrintTalk()} or {@link #getBuilder()} creates an independent builder/document
+ * initialized from the current factory defaults.
+ * </p>
  */
 public final class PrintTalkBuilderFactory extends PrintTalkBuilder
 {
@@ -69,6 +71,11 @@ public final class PrintTalkBuilderFactory extends PrintTalkBuilder
 		super();
 	}
 
+	/**
+	 * Creates a new builder initialized from the current factory defaults.
+	 *
+	 * @return new builder instance
+	 */
 	public PrintTalkBuilder getBuilder()
 	{
 		return new PrintTalkBuilder(this);

@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2019 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2026 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -39,35 +39,50 @@ package org.cip4.printtalk;
 import org.cip4.jdflib.core.KElement;
 
 /**
- *
- * @author rainer prosi
- * @date Jan 3, 2011
+ * Wrapper for the PrintTalk {@code Credential} element.
  */
 public class Credential extends AbstractPrintTalk
 {
+	/** Domain attribute name. */
 	public static final String DOMAIN = "domain";
+	/** Identity child node name. */
 	public static final String IDENTITY = "Identity";
+	/** Legacy shared-secret child node name. */
 	@Deprecated
 	public static final String SHARED_SECRET = "SharedSecret";
 	/** */
 	public final static String ELEMENT_CREDENTIAL = "Credential";
 	/**
-	 * @deprecated use senderid in 2.0
+	 * Legacy credential domain value.
+	 *
+	 * @deprecated this domain is not part of the current standard domain list; use standard domains such
+	 *             as {@link #DOMAIN_SENDER_ID} for new integrations
 	 */
 	@Deprecated
 	public final static String DOMAIN_AGENTID = "jdf:AgentID";
+	/** Standard customer identifier domain. */
 	public final static String DOMAIN_CUSTOMERID = "CustomerID";
+	/** Standard company identifier domain. */
 	public final static String DOMAIN_COMPANYID = "CompanyID";
+	/** Standard shop identifier domain. */
 	public static final String DOMAIN_SHOP_ID = "ShopID";
+	/** Standard sender identifier domain. */
 	public static final String DOMAIN_SENDER_ID = "SenderID";
+	/** Standard user identifier domain. */
 	public static final String DOMAIN_USER_ID = "UserID";
+	/** Standard response URL domain. */
 	public static final String DOMAIN_RESPONSE_URL = "ResponseURL";
+	/** Standard URL domain. */
 	public static final String DOMAIN_URL = "URL";
+	/** Standard email domain. */
 	public static final String DOMAIN_EMAIL = "Email";
+	/** Standard DUNS domain. */
 	public static final String DOMAIN_DUNS = "DUNS";
 
 	/**
-	 * @param header
+	 * Creates a credential wrapper.
+	 *
+	 * @param header credential element to wrap
 	 */
 	public Credential(final KElement header)
 	{
@@ -75,8 +90,9 @@ public class Credential extends AbstractPrintTalk
 	}
 
 	/**
+	 * Returns the nested {@code Identity} value.
 	 *
-	 * @return
+	 * @return identity text, or {@code null}
 	 */
 	public String getIdentity()
 	{
@@ -84,8 +100,9 @@ public class Credential extends AbstractPrintTalk
 	}
 
 	/**
+	 * Sets the legacy {@code SharedSecret} node value.
 	 *
-	 * @param value
+	 * @param value secret value
 	 */
 	@Deprecated
 	public void setSharedSecret(final String value)
@@ -94,8 +111,9 @@ public class Credential extends AbstractPrintTalk
 	}
 
 	/**
+	 * Returns the legacy {@code SharedSecret} node value.
 	 *
-	 * @return
+	 * @return secret value, or {@code null}
 	 */
 	@Deprecated
 	public String getSharedSecret()
@@ -104,8 +122,9 @@ public class Credential extends AbstractPrintTalk
 	}
 
 	/**
+	 * Sets the nested {@code Identity} value.
 	 *
-	 * @param value
+	 * @param value identity text
 	 */
 	public void setIdentity(final String value)
 	{
@@ -115,7 +134,7 @@ public class Credential extends AbstractPrintTalk
 	/**
 	 * set the domain to domain
 	 *
-	 * @param domain
+	 * @param domain parameter value
 	 */
 	public void setDomain(final String domain)
 	{

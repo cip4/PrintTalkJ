@@ -37,9 +37,10 @@
 package org.cip4.printtalk;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import org.cip4.jdflib.core.KElement;
 import org.cip4.jdflib.extensions.XJDFHelper;
-import org.cip4.printtalk.PrintTalk.EnumBusinessObject;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -56,11 +57,11 @@ public class ReturnJobTest extends PrintTalkTestCase
 	 *
 	 */
 	@Test
-	public void testgetPrintTalk()
+	public void testFactoryRejectsReturnJobElement()
 	{
 		final PrintTalk printTalk = new PrintTalk();
-		final ReturnJob po = (ReturnJob) printTalk.appendRequest(EnumBusinessObject.ReturnJob, null);
-		assertEquals(printTalk, po.getPrintTalk());
+		final KElement unsupported = printTalk.getCreateElement("ReturnJob");
+		assertThrows(IllegalArgumentException.class, () -> BusinessObject.getBusinessObject(unsupported));
 	}
 
 	/**
@@ -71,7 +72,7 @@ public class ReturnJobTest extends PrintTalkTestCase
 	public void testsetXJDF()
 	{
 		final PrintTalk printTalk = new PrintTalk();
-		final PurchaseOrder po = (PurchaseOrder) printTalk.appendRequest(EnumBusinessObject.PurchaseOrder, null);
+		final PurchaseOrder po = (PurchaseOrder) printTalk.appendRequest(PrintTalk.EnumBusinessObject.PurchaseOrder, null);
 		final XJDFHelper h = new XJDFHelper("j1", null, null);
 		po.setXJDF(h);
 		assertEquals("j1", po.getXJDF(0).getJobID());
@@ -82,32 +83,10 @@ public class ReturnJobTest extends PrintTalkTestCase
 	 *
 	 */
 	@Test
-	public void testappendXJDF()
+	public void testGetBusinessObjectRejectsReturnJobInRequest()
 	{
 		final PrintTalk printTalk = new PrintTalk();
-		final ReturnJob po = (ReturnJob) printTalk.appendRequest(EnumBusinessObject.ReturnJob, null);
-		final XJDFHelper h = new XJDFHelper("j1", null, null);
-		po.appendXJDF(h);
-		final XJDFHelper h2 = new XJDFHelper("j2", null, null);
-		po.appendXJDF(h2);
-		assertEquals("j1", printTalk.getXPathAttribute("Request/ReturnJob/XJDF/@JobID", null));
-		assertEquals("j2", printTalk.getXPathAttribute("Request/ReturnJob/XJDF[2]/@JobID", null));
-	}
-
-	/**
-	 *
-	 *
-	 */
-	@Test
-	public void testGetXJDFs()
-	{
-		final PrintTalk printTalk = new PrintTalk();
-		final ReturnJob po = (ReturnJob) printTalk.appendRequest(EnumBusinessObject.ReturnJob, null);
-		final XJDFHelper h = new XJDFHelper("j1", null, null);
-		po.appendXJDF(h);
-		final XJDFHelper h2 = new XJDFHelper("j2", null, null);
-		po.appendXJDF(h2);
-		assertEquals("j1", po.getXJDFs().get(0).getJobID());
-		assertEquals("j2", po.getXJDFs().get(1).getJobID());
+		printTalk.getCreateElement(PrintTalkConstants.Request).appendElement("ReturnJob");
+		assertThrows(IllegalArgumentException.class, () -> printTalk.getBusinessObject());
 	}
 }

@@ -52,71 +52,60 @@ import org.cip4.jdflib.util.JDFDate;
 import org.cip4.printtalk.HeaderBase.EnumHeaderType;
 
 /**
- * Class to wrap the PrintTalk Root element
+ * Wrapper for the PrintTalk document root.
  *
- * @author rainer prosi
- * @date Jan 3, 2011
+ * <p>
+ * The helper exposes the {@code Header} and {@code Request} structures and provides factory methods for
+ * known business objects.
+ * </p>
  */
 public class PrintTalk extends AbstractPrintTalk
 {
-	/**
-	 *
-	 */
+	/** Local name of the request container element. */
 	public static final String REQUEST = "Request";
-	/**
-	 *
-	 */
+	/** Local name of the legacy response container element. */
 	public static final String RESPONSE = "Response";
-	/**
-	 *
-	 */
+	/** Local name of the root element. */
 	public static final String PRINT_TALK = "PrintTalk";
-	/**
-	 *
-	 */
+	/** Credential domain constant used by legacy integrations. */
 	public static final String AGENT_ID = "jdf:AgentID";
-	/**
-	 *
-	 */
+	/** MIME type for XML-encoded PrintTalk payloads. */
 	public static final String MIME_PRINT_TALK = "application/vnd.cip4-ptk+xml";
 
-	/**
-	 *
-	 * business object types
-	 *
-	 * @author rainer prosi
-	 * @date Jan 3, 2011
-	 */
+	/** Supported concrete business object element names. */
 	public static enum EnumBusinessObject
 	{
-		/** */
-		@Deprecated
-		ArtDeliveryRequest, @Deprecated
-		ArtDeliveryResponse,
-		/** */
+		/** Request for quotation. */
 		RFQ,
-		/** */
+		/** Quotation containing one or more quotes. */
 		Quotation,
-		/** */
+		/** Purchase order. */
 		PurchaseOrder,
-		/** */
+		/** Confirmation. */
 		Confirmation,
-		/** */
+		/** Cancellation. */
 		Cancellation,
-		/** */
+		/** Refusal. */
 		Refusal,
-		/** */
-		OrderStatusRequest, OrderStatusResponse,
-		/** */
-		ProofApprovalRequest, ProofApprovalResponse,
-		/** */
+		/** Order status request. */
+		OrderStatusRequest,
+		/** Order status response. */
+		OrderStatusResponse,
+		/** Proof approval request. */
+		ProofApprovalRequest,
+		/** Proof approval response. */
+		ProofApprovalResponse,
+		/** Invoice. */
 		Invoice,
-		/** */
-		ReturnJob,
-		/** */
-		StockLevelRequest, StockLevelResponse,
+		/** Stock level request. */
+		StockLevelRequest,
+		/** Stock level response. */
+		StockLevelResponse,
 
-		ContentDelivery, ContentDeliveryResponse
+		/** Content delivery request. */
+		ContentDelivery,
+		/** Content delivery response. */
+		ContentDeliveryResponse
 	}
 
 	private static int defaultVersion = 22;
@@ -143,11 +132,10 @@ public class PrintTalk extends AbstractPrintTalk
 	}
 
 	/**
+	 * Wraps an existing {@code PrintTalk} element.
 	 *
-	 * return the PrintTalk element for theElement id TheElement is a printtalk element
-	 *
-	 * @param theElement
-	 * @return
+	 * @param theElement element to wrap
+	 * @return wrapper, or {@code null} if the element is null or not {@code PrintTalk}
 	 */
 	public static PrintTalk getPrintTalk(final KElement theElement)
 	{
@@ -157,11 +145,10 @@ public class PrintTalk extends AbstractPrintTalk
 	}
 
 	/**
+	 * Parses a stream and returns its PrintTalk root wrapper.
 	 *
-	 * return the PrintTalk element for theElement id TheElement is a printtalk element
-	 *
-	 * @param theElement
-	 * @return
+	 * @param name input stream containing XML
+	 * @return wrapper, or {@code null} if parsing fails or the root is not {@code PrintTalk}
 	 */
 	public static PrintTalk parseStream(final InputStream name)
 	{
@@ -171,11 +158,10 @@ public class PrintTalk extends AbstractPrintTalk
 	}
 
 	/**
+	 * Parses a file and returns its PrintTalk root wrapper.
 	 *
-	 * return the PrintTalk element for theElement id TheElement is a printtalk element
-	 *
-	 * @param theElement
-	 * @return
+	 * @param name path to an XML file
+	 * @return wrapper, or {@code null} if parsing fails or the root is not {@code PrintTalk}
 	 */
 	public static PrintTalk parseFile(final String name)
 	{
@@ -183,10 +169,7 @@ public class PrintTalk extends AbstractPrintTalk
 		return getPrintTalk(e);
 	}
 
-	/**
-	 *
-	 * generic cleanup routine
-	 */
+	/** Normalizes legacy attribute spellings and cleans child wrappers. */
 	@Override
 	public void cleanUp()
 	{
@@ -224,9 +207,9 @@ public class PrintTalk extends AbstractPrintTalk
 	}
 
 	/**
-	 * create a printtalk helper
+	 * Creates a wrapper around an existing root element.
 	 *
-	 * @param theElement
+	 * @param theElement root element to wrap
 	 */
 	public PrintTalk(final KElement theElement)
 	{
@@ -235,18 +218,16 @@ public class PrintTalk extends AbstractPrintTalk
 			setVersion(defaultVersion);
 	}
 
-	/**
-	 * create a new printtalk helper
-	 *
-	 */
+	/** Creates a new PrintTalk document using the configured default version. */
 	public PrintTalk()
 	{
 		this(defaultVersion);
 	}
 
 	/**
-	 * create a new printtalk helper
+	 * Creates a new PrintTalk document for a specific version.
 	 *
+	 * @param version integer form such as {@code 22} for version {@code 2.2}
 	 */
 	public PrintTalk(final int version)
 	{
@@ -260,10 +241,10 @@ public class PrintTalk extends AbstractPrintTalk
 	}
 
 	/**
-	 * checks whether kElem is in the PTK namespace
+	 * Checks whether a namespace string belongs to the PrintTalk 2.x namespace family.
 	 *
-	 * @param ns the KElement to check
-	 * @return boolean - true, if kElem is in the PTK namespace
+	 * @param ns namespace URI to test
+	 * @return {@code true} if the URI starts with {@code http://www.printtalk.org/schema_20}
 	 */
 	public static boolean isInPTKNameSpace(final String ns)
 	{
@@ -271,11 +252,10 @@ public class PrintTalk extends AbstractPrintTalk
 	}
 
 	/**
+	 * Builds the namespace URI for the supplied numeric version.
 	 *
-	 * get the correct namespace uri string
-	 *
-	 * @param version 10=1.0 etc
-	 * @return
+	 * @param version integer form such as {@code 22} for version {@code 2.2}
+	 * @return namespace URI
 	 */
 	public static String getNamespaceURI(int version)
 	{
@@ -287,20 +267,16 @@ public class PrintTalk extends AbstractPrintTalk
 	}
 
 	/**
+	 * Returns the namespace URI implied by {@link #getVersion()}.
 	 *
-	 * get the correct namespace uri string
-	 *
-	 * @return
+	 * @return namespace URI
 	 */
 	public String getNamespaceURI()
 	{
 		return getNamespaceURI(getVersion());
 	}
 
-	/**
-	 * initialize a new printtalk
-	 *
-	 */
+	/** Initializes timestamp and payload ID defaults for new documents. */
 	@Override
 	public void init()
 	{
@@ -317,6 +293,7 @@ public class PrintTalk extends AbstractPrintTalk
 	 * @param headerType type of header
 	 * @param domain domain name
 	 * @param identity Identity value
+	 * @return created/updated credential, removed credential, or {@code null}
 	 */
 	public Credential setCredential(final EnumHeaderType headerType, final String domain, final String identity)
 	{
@@ -361,8 +338,8 @@ public class PrintTalk extends AbstractPrintTalk
 	/**
 	 * get the one and only header of type headerType
 	 *
-	 * @param headerType
-	 * @return
+	 * @param headerType parameter value
+	 * @return value
 	 */
 	public HeaderBase getCreateHeader(final EnumHeaderType headerType)
 	{
@@ -442,15 +419,14 @@ public class PrintTalk extends AbstractPrintTalk
 	}
 
 	/**
-	 *
-	 * appends a synchronous response with an initialized Business Object
+	 * Appends a legacy {@code Response} container and initializes one business object under it.
 	 *
 	 * @param bo the business object type
 	 * @param ref the printtalk object that this references
-	 * @return the newly created BusinessObject, null if unsuccessful
-	 *
-	 * @throws IllegalArgumentException if bo already exists
-	 * @deprecated currently synchronous responses are not handled
+	 * @return the newly created business object wrapper, or {@code null} if creation fails
+	 * @throws IllegalArgumentException if a request/response payload already exists
+	 * @deprecated the current PrintTalk 2.2 request model uses {@code Request}; this helper writes a
+	 *             {@code Response} container for older compatibility flows
 	 */
 	@Deprecated
 	public BusinessObject appendResponse(final EnumBusinessObject bo, final PrintTalk ref) throws IllegalArgumentException
@@ -476,7 +452,7 @@ public class PrintTalk extends AbstractPrintTalk
 	/**
 	 * get the business object from a request
 	 *
-	 * @return
+	 * @return value
 	 */
 	public BusinessObject getBusinessObject()
 	{
@@ -489,7 +465,7 @@ public class PrintTalk extends AbstractPrintTalk
 	 * get the header from a request
 	 *
 	 * @param headerType the type (From / to / Sender)
-	 * @return
+	 * @return value
 	 */
 	public HeaderBase getHeader(final EnumHeaderType headerType)
 	{
@@ -502,7 +478,7 @@ public class PrintTalk extends AbstractPrintTalk
 	 * get the header from a request
 	 *
 	 * @param headerType the type (From / to / Sender)
-	 * @return
+	 * @return value
 	 */
 	public HeaderBase removeHeader(final EnumHeaderType headerType)
 	{
@@ -522,7 +498,7 @@ public class PrintTalk extends AbstractPrintTalk
 
 	/**
 	 *
-	 * @return
+	 * @return value
 	 */
 	public String getPayloadID()
 	{
@@ -531,7 +507,7 @@ public class PrintTalk extends AbstractPrintTalk
 
 	/**
 	 *
-	 * @param payloadID
+	 * @param payloadID parameter value
 	 */
 	public void setPayloadID(final String payloadID)
 	{
@@ -539,8 +515,8 @@ public class PrintTalk extends AbstractPrintTalk
 	}
 
 	/**
-	 * @param filename
-	 * @return
+	 * @param filename parameter value
+	 * @return value
 	 * @see KElement#write2File(String)
 	 */
 	public boolean write2File(final String filename)
@@ -550,8 +526,8 @@ public class PrintTalk extends AbstractPrintTalk
 
 	/**
 	 * 
-	 * @param indent
-	 * @return
+	 * @param indent parameter value
+	 * @return value
 	 */
 	public String write2String(final int indent)
 	{
@@ -571,10 +547,7 @@ public class PrintTalk extends AbstractPrintTalk
 	/**
 	 * get NMTOKENS attribute ICSVersions
 	 *
-	 * @param bInherit if true recurse through ancestors when searching
 	 * @return VString - attribute value
-	 *
-	 * @default getICSVersions(false)
 	 */
 	public VString getICSVersions()
 	{

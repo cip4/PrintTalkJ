@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2019 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2026 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -39,40 +39,23 @@ package org.cip4.printtalk;
 import org.cip4.jdflib.core.KElement;
 
 /**
- * Class represented ProofApprovalRequest business object.
+ * Class representing the ProofApprovalRequest business object.
+ *
+ * Proof items are handled through {@link #getCreateProofItem()} and
+ * {@link #getProofItem()} inherited from {@link ProofApprovalBase}.
  *
  * @author rainer prosi
- * @date Jan 3, 2011
  */
 public class ProofApprovalRequest extends ProofApprovalBase
 {
 	/**
+	 * Creates a proof-approval request wrapper.
 	 *
-	 * @param theElement
+	 * @param theElement element to wrap
 	 */
 	public ProofApprovalRequest(final KElement theElement)
 	{
 		super(theElement);
-	}
-
-	/**
-	 * create proof request element
-	 *
-	 * @return
-	 */
-	public ProofRequest getCreateProofRequest()
-	{
-		return new ProofRequest(getCreateElement(ProofRequest.ELEMENT_PROOFREQUEST));
-	}
-
-	/**
-	 * get proof request element
-	 *
-	 * @return
-	 */
-	public ProofRequest getProofRequest()
-	{
-		return new ProofRequest(getElement(ProofRequest.ELEMENT_PROOFREQUEST));
 	}
 
 }

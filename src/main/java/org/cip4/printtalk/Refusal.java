@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2019 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2026 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -39,22 +39,27 @@ package org.cip4.printtalk;
 import org.cip4.jdflib.core.AttributeName;
 import org.cip4.jdflib.core.KElement;
 
-/**
- *
- * @author rainer prosi
- * @date Jan 3, 2011
- */
+/** Wrapper for the PrintTalk {@code Refusal} business object. */
 public class Refusal extends BusinessObject
 {
-
+	/** Supported refusal reason values. */
 	public enum EnumReason
 	{
-		Busy, InvalidPrice, Milestone, Other, WrongProduct
+		/** Busy. */
+		Busy,
+		/** Invalid price. */
+		InvalidPrice,
+		/** Milestone-related refusal. */
+		Milestone,
+		/** Other reason. */
+		Other,
+		/** Wrong product. */
+		WrongProduct
 	}
 
 	/**
 	 *
-	 * @param theElement
+	 * @param theElement parameter value
 	 */
 	public Refusal(final KElement theElement)
 	{
@@ -63,7 +68,7 @@ public class Refusal extends BusinessObject
 
 	/**
 	 *
-	 * @param r
+	 * @param r parameter value
 	 */
 	public void setReason(final EnumReason r)
 	{
@@ -72,7 +77,7 @@ public class Refusal extends BusinessObject
 
 	/**
 	 *
-	 * @param r
+	 * @return refusal reason, or {@code null} if missing/invalid
 	 */
 	public EnumReason getReason()
 	{
@@ -88,7 +93,7 @@ public class Refusal extends BusinessObject
 
 	/**
 	 *
-	 * @param r
+	 * @param rd reason details text
 	 */
 	public void setReasonDetails(final String rd)
 	{
@@ -97,7 +102,7 @@ public class Refusal extends BusinessObject
 
 	/**
 	 *
-	 * @param r
+	 * @return reason details text, or {@code null}
 	 */
 	public String getReasonDetails()
 	{

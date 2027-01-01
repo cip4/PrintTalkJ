@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2023 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2027 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -39,8 +39,6 @@ package org.cip4.printtalk;
 import java.util.Collection;
 import java.util.Vector;
 
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
 import org.cip4.jdflib.core.AttributeName;
 import org.cip4.jdflib.core.DocumentJDFImpl;
 import org.cip4.jdflib.core.ElementName;
@@ -59,15 +57,13 @@ import org.cip4.jdflib.util.ContainerUtil;
 import org.cip4.jdflib.util.StringUtil;
 
 /**
- *
- * @author rainer prosi
- * @date Jan 3, 2011
+ * Base wrapper for PrintTalk and embedded XJDF elements.
  */
 public abstract class AbstractPrintTalk
 {
 
+	/** Wrapped XML element. */
 	protected KElement theElement;
-	protected final Log log;
 	private static boolean bXJDFPrefix = false;
 
 	/**
@@ -90,12 +86,11 @@ public abstract class AbstractPrintTalk
 	public static final String ATTR_JOBIDREF = "JobIDRef";
 
 	/**
-	 * @param theElement
+	 * @param theElement parameter value
 	 */
 	public AbstractPrintTalk(final KElement theElement)
 	{
 		super();
-		log = LogFactory.getLog(getClass());
 		if (theElement != null && !(theElement.getOwnerDocument() instanceof DocumentJDFImpl))
 		{
 			final JDFDoc d = new JDFDoc(theElement.getOwnerDocument());
@@ -117,12 +112,11 @@ public abstract class AbstractPrintTalk
 	public AbstractPrintTalk()
 	{
 		super();
-		log = LogFactory.getLog(getClass());
 	}
 
 	/**
 	 *
-	 * @param root
+	 * @param root parameter value
 	 */
 	protected void setRoot(final KElement root)
 	{
@@ -133,7 +127,7 @@ public abstract class AbstractPrintTalk
 	 *
 	 * get the root element that represints myself
 	 *
-	 * @return
+	 * @return value
 	 */
 	public KElement getRoot()
 	{
@@ -144,7 +138,7 @@ public abstract class AbstractPrintTalk
 	 *
 	 * get the root element
 	 *
-	 * @return
+	 * @return value
 	 */
 	public PrintTalk getPrintTalk()
 	{
@@ -172,7 +166,7 @@ public abstract class AbstractPrintTalk
 
 	/**
 	 *
-	 * @param description
+	 * @param description parameter value
 	 */
 	public void setDescriptiveName(final String description)
 	{
@@ -219,8 +213,8 @@ public abstract class AbstractPrintTalk
 	 *
 	 * get an attribute from this, null if not there
 	 *
-	 * @param strLocalName
-	 * @return
+	 * @param strLocalName parameter value
+	 * @return value
 	 */
 	public String getAttribute(final String strLocalName)
 	{
@@ -231,9 +225,9 @@ public abstract class AbstractPrintTalk
 	 *
 	 * get an attribute from this, def if not there
 	 *
-	 * @param strLocalName
-	 * @param def
-	 * @return
+	 * @param strLocalName parameter value
+	 * @param def parameter value
+	 * @return value
 	 */
 	public String getAttribute(final String strLocalName, final String def)
 	{
@@ -244,8 +238,8 @@ public abstract class AbstractPrintTalk
 	 *
 	 * set an attribute in this
 	 *
-	 * @param key
-	 * @param value
+	 * @param key parameter value
+	 * @param value parameter value
 	 */
 	public void setAttribute(final String key, final String value)
 	{
@@ -256,8 +250,8 @@ public abstract class AbstractPrintTalk
 	 *
 	 * set an attribute in this
 	 *
-	 * @param key
-	 * @param value
+	 * @param key parameter value
+	 * @param value parameter value
 	 */
 	public void setVAttribute(final String key, final VString value)
 	{
@@ -268,8 +262,8 @@ public abstract class AbstractPrintTalk
 	 *
 	 * append an element
 	 *
-	 * @param elementName
-	 * @return
+	 * @param elementName parameter value
+	 * @return value
 	 */
 	public KElement appendElement(final String elementName)
 	{
@@ -398,8 +392,8 @@ public abstract class AbstractPrintTalk
 	 *
 	 * get an element, create it if it does not yet exist
 	 *
-	 * @param nodeName
-	 * @return
+	 * @param nodeName parameter value
+	 * @return value
 	 */
 	public KElement getCreateElement(final String nodeName)
 	{
@@ -410,9 +404,9 @@ public abstract class AbstractPrintTalk
 	 *
 	 * get an element, create it if it does not yet exist
 	 *
-	 * @param nodeName
+	 * @param nodeName parameter value
 	 * @param n index of the element
-	 * @return
+	 * @return value
 	 */
 	public KElement getCreateElement(final String nodeName, final int n)
 	{
@@ -423,9 +417,9 @@ public abstract class AbstractPrintTalk
 	 *
 	 * get an element, create it if it does not yet exist
 	 *
-	 * @param nodeName
+	 * @param nodeName parameter value
 	 * @param n index of the element
-	 * @return
+	 * @return value
 	 */
 	public KElement getCreateXJDFElement(final String nodeName, final int n)
 	{
@@ -436,9 +430,9 @@ public abstract class AbstractPrintTalk
 	 *
 	 * get an element, create it if it does not yet exist
 	 *
-	 * @param nodeName
+	 * @param nodeName parameter value
 	 * @param n index of the element
-	 * @return
+	 * @return value
 	 */
 	public KElement getXJDFElement(final String nodeName, final int n)
 	{
@@ -449,9 +443,8 @@ public abstract class AbstractPrintTalk
 	 *
 	 * get an element, create it if it does not yet exist
 	 *
-	 * @param nodeName
-	 * @param n index of the element
-	 * @return
+	 * @param nodeName parameter value
+	 * @return value
 	 */
 	public KElement appendXJDFElement(final String nodeName)
 	{
@@ -473,8 +466,8 @@ public abstract class AbstractPrintTalk
 	 *
 	 * get an element, create it if it does not yet exist
 	 *
-	 * @param nodeName
-	 * @return
+	 * @param nodeName parameter value
+	 * @return value
 	 */
 	public KElement getElement(final String nodeName)
 	{
@@ -485,9 +478,9 @@ public abstract class AbstractPrintTalk
 	 *
 	 * get an element, create it if it does not yet exist
 	 *
-	 * @param nodeName
-	 * @param nSkip
-	 * @return
+	 * @param nodeName parameter value
+	 * @param nSkip parameter value
+	 * @return value
 	 */
 	public KElement getElement(final String nodeName, final int nSkip)
 	{
@@ -498,8 +491,8 @@ public abstract class AbstractPrintTalk
 	 *
 	 * get all elements,
 	 *
-	 * @param nodeName
-	 * @return
+	 * @param nodeName parameter value
+	 * @return value
 	 */
 	public VElement getElements(final String nodeName)
 	{
@@ -513,8 +506,8 @@ public abstract class AbstractPrintTalk
 	 *
 	 * get number of all elements,
 	 *
-	 * @param nodeName
-	 * @return
+	 * @param nodeName parameter value
+	 * @return value
 	 */
 	public int numElements(final String nodeName)
 	{
@@ -523,8 +516,8 @@ public abstract class AbstractPrintTalk
 
 	/**
 	 *
-	 * @param path
-	 * @param value
+	 * @param path parameter value
+	 * @param value parameter value
 	 */
 	public void setXPathValue(final String path, final String value)
 	{
@@ -533,8 +526,8 @@ public abstract class AbstractPrintTalk
 
 	/**
 	 *
-	 * @param path
-	 * @param value
+	 * @param path parameter value
+	 * @param value parameter value
 	 */
 	public void setXPathAttribute(final String path, final String value)
 	{
@@ -543,9 +536,9 @@ public abstract class AbstractPrintTalk
 
 	/**
 	 *
-	 * @param path
-	 * @param def
-	 * @return
+	 * @param path parameter value
+	 * @param def parameter value
+	 * @return value
 	 */
 	public String getXPathAttribute(final String path, final String def)
 	{
@@ -554,8 +547,8 @@ public abstract class AbstractPrintTalk
 
 	/**
 	 *
-	 * @param path
-	 * @return
+	 * @param path parameter value
+	 * @return value
 	 */
 	public KElement getXPathElement(final String path)
 	{
@@ -564,8 +557,8 @@ public abstract class AbstractPrintTalk
 
 	/**
 	 *
-	 * @param path
-	 * @return
+	 * @param path parameter value
+	 * @return value
 	 */
 	public KElement getCreateXPathElement(final String path)
 	{
@@ -575,8 +568,8 @@ public abstract class AbstractPrintTalk
 	/**
 	 * get the contents of a text element
 	 *
-	 * @param elemName
-	 * @return
+	 * @param elemName parameter value
+	 * @return value
 	 */
 	public String getTElem(final String elemName)
 	{
@@ -587,8 +580,8 @@ public abstract class AbstractPrintTalk
 	/**
 	 * Create text element and set its value
 	 *
-	 * @param elemName
-	 * @param s
+	 * @param elemName parameter value
+	 * @param s parameter value
 	 */
 	public void setTElem(final String elemName, final String s)
 	{
@@ -628,8 +621,8 @@ public abstract class AbstractPrintTalk
 
 	/**
 	 *
-	 * @param key
-	 * @param value
+	 * @param key parameter value
+	 * @param value parameter value
 	 */
 	public void setAttribute(final String key, final int value)
 	{
@@ -638,8 +631,8 @@ public abstract class AbstractPrintTalk
 
 	/**
 	 *
-	 * @param key
-	 * @param value
+	 * @param key parameter value
+	 * @param value parameter value
 	 */
 	public void setAttribute(final String key, final double value)
 	{
@@ -648,8 +641,8 @@ public abstract class AbstractPrintTalk
 
 	/**
 	 *
-	 * @param key
-	 * @param b
+	 * @param key parameter value
+	 * @param b parameter value
 	 */
 	public void setAttribute(final String key, final boolean b)
 	{
@@ -658,7 +651,7 @@ public abstract class AbstractPrintTalk
 
 	/**
 	 *
-	 * @return
+	 * @return value
 	 */
 	public JDFAttributeMap getAttributeMap()
 	{
@@ -667,9 +660,9 @@ public abstract class AbstractPrintTalk
 
 	/**
 	 *
-	 * @param attrib
-	 * @param def
-	 * @return
+	 * @param attrib parameter value
+	 * @param def parameter value
+	 * @return value
 	 */
 	public boolean getBoolAttribute(final String attrib, final boolean def)
 	{
@@ -678,9 +671,9 @@ public abstract class AbstractPrintTalk
 
 	/**
 	 *
-	 * @param attrib
-	 * @param def
-	 * @return
+	 * @param attrib parameter value
+	 * @param def parameter value
+	 * @return value
 	 */
 	public double getRealAttribute(final String attrib, final double def)
 	{
@@ -689,7 +682,7 @@ public abstract class AbstractPrintTalk
 
 	/**
 	 *
-	 * @return
+	 * @return value
 	 */
 	public String getLocalName()
 	{
@@ -698,7 +691,7 @@ public abstract class AbstractPrintTalk
 
 	/**
 	 *
-	 * @return
+	 * @return value
 	 */
 	public String getNodeName()
 	{
@@ -707,7 +700,7 @@ public abstract class AbstractPrintTalk
 
 	/**
 	 *
-	 * @return
+	 * @return value
 	 */
 	public String toXML()
 	{

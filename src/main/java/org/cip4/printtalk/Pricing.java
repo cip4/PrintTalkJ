@@ -49,10 +49,12 @@ import org.cip4.printtalk.Price.EnumPriceType;
 import org.cip4.printtalk.Price.EnumTaxType;
 
 /**
- * Class represented Pricing element.
+ * Wrapper for the PrintTalk {@code Pricing} element.
  *
- * @author rainer prosi
- * @date Jan 3, 2011
+ * <p>
+ * Child order is normalized to match schema order: {@code Payment*}, {@code Price+}, then
+ * {@code xjdf:Contact?}.
+ * </p>
  */
 public class Pricing extends AbstractPrintTalk
 {
@@ -78,8 +80,9 @@ public class Pricing extends AbstractPrintTalk
 	public final static String ELEMENT_PRICING = "Pricing";
 
 	/**
+	 * Creates a pricing wrapper.
 	 *
-	 * @param theElement
+	 * @param theElement element to wrap
 	 */
 	public Pricing(final KElement theElement)
 	{
@@ -89,7 +92,7 @@ public class Pricing extends AbstractPrintTalk
 	/**
 	 * create payment element
 	 *
-	 * @return
+	 * @return value
 	 */
 	public Payment getCreatePayment()
 	{
@@ -124,7 +127,7 @@ public class Pricing extends AbstractPrintTalk
 	/**
 	 * get payment element
 	 *
-	 * @return
+	 * @return value
 	 */
 	public Payment getPayment()
 	{
@@ -188,11 +191,10 @@ public class Pricing extends AbstractPrintTalk
 	/**
 	 * add a price element
 	 *
-	 * @param description
-	 * @param totalprice
-	 * @return
+	 * @param description parameter value
+	 * @param totalprice parameter value
+	 * @return value
 	 */
-	@Deprecated
 	public Price addPrice(final String description, final double totalprice)
 	{
 		return addPrice(null, null, description, totalprice);
@@ -201,11 +203,11 @@ public class Pricing extends AbstractPrintTalk
 	/**
 	 * add a price element
 	 *
-	 * @param priceType
-	 * @param taxType
-	 * @param description
-	 * @param totalprice
-	 * @return
+	 * @param priceType parameter value
+	 * @param taxType parameter value
+	 * @param description parameter value
+	 * @param totalprice parameter value
+	 * @return value
 	 */
 	public Price addPrice(final EnumPriceType priceType, final EnumTaxType taxType, final String description, final double totalprice)
 	{
@@ -222,7 +224,7 @@ public class Pricing extends AbstractPrintTalk
 	/**
 	 * get a price element by LineID
 	 *
-	 * @param lineID
+	 * @param lineID parameter value
 	 *
 	 * @return the price, null if it doesn't exist
 	 */
@@ -235,7 +237,7 @@ public class Pricing extends AbstractPrintTalk
 	/**
 	 * get a price element by DescriptiveName
 	 *
-	 * @param desc
+	 * @param desc parameter value
 	 *
 	 * @return the price, null if it doesn't exist
 	 */
@@ -246,7 +248,13 @@ public class Pricing extends AbstractPrintTalk
 	}
 
 	/**
+	 * Returns one matching price by type, tax type and optional drop ID.
 	 *
+	 * @param typ expected {@code PriceType}, or {@code null}
+	 * @param taxtype expected {@code TaxType}, or {@code null}
+	 * @param dropID expected {@code DropID}, or {@code null}
+	 * @param i index in the filtered list; negative values count from the end
+	 * @return matching price, or {@code null}
 	 */
 	public Price getPriceByType(final EnumPriceType typ, final EnumTaxType taxtype, final String dropID, int i)
 	{
@@ -259,7 +267,12 @@ public class Pricing extends AbstractPrintTalk
 	}
 
 	/**
+	 * Returns all matching prices by type, tax type and optional drop ID.
 	 *
+	 * @param typ expected {@code PriceType}, or {@code null}
+	 * @param taxtype expected {@code TaxType}, or {@code null}
+	 * @param dropID expected {@code DropID}, or {@code null}
+	 * @return matching prices, or {@code null} if none match
 	 */
 	public Vector<Price> getPricesByType(final EnumPriceType typ, final EnumTaxType taxtype, final String dropID)
 	{
@@ -291,7 +304,7 @@ public class Pricing extends AbstractPrintTalk
 	 *
 	 * get a vector of all child Price elements
 	 *
-	 * @return
+	 * @return value
 	 */
 	public Vector<Price> getPriceVector()
 	{
@@ -309,12 +322,11 @@ public class Pricing extends AbstractPrintTalk
 
 	/**
 	 *
-	 * get a vector of all child Price elements
+	 * get a vector of all child Price elements that match the given drop ID
 	 *
-	 * @return
-	 * @deprecated use getPricesByType getPricesByType
+	 * @param dropID drop identifier to match
+	 * @return matching price wrappers, or {@code null} if none exist
 	 */
-	@Deprecated
 	public Vector<Price> getPricesForDrop(final String dropID)
 	{
 		return getPricesByType(null, null, dropID);
@@ -322,7 +334,7 @@ public class Pricing extends AbstractPrintTalk
 
 	/**
 	 *
-	 * @param currency
+	 * @param currency parameter value
 	 */
 	public void setCurrency(final String currency)
 	{
@@ -332,7 +344,7 @@ public class Pricing extends AbstractPrintTalk
 	/**
 	 * get currency value
 	 *
-	 * @return
+	 * @return value
 	 */
 	public String getCurrency()
 	{

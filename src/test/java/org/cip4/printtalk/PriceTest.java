@@ -97,6 +97,21 @@ public class PriceTest extends PrintTalkTestCase
 	 *
 	 */
 	@Test
+	public void testPriceTypePrepaid()
+	{
+		final Pricing p = new Pricing(new XMLDoc("Pricing", null).getRoot());
+		final Price p1 = p.addPrice(EnumPriceType.Prepaid, EnumTaxType.Gross, "p1", 20);
+		assertEquals(p1.getPriceTypeEnum(), EnumPriceType.Prepaid);
+		p1.setPriceType(EnumPriceType.Prepaid);
+		assertEquals(p1.getPriceTypeEnum(), EnumPriceType.Prepaid);
+		assertEquals(p1.getPriceTypeString(), EnumPriceType.Prepaid.name());
+	}
+
+	/**
+	 *
+	 *
+	 */
+	@Test
 	public void testPriceMissing()
 	{
 		final Pricing p = new Pricing(new XMLDoc("Pricing", null).getRoot());

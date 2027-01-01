@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2026 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2027 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -41,6 +41,7 @@ import java.util.Locale;
 import java.util.Vector;
 import java.util.concurrent.atomic.AtomicInteger;
 
+import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.cip4.jdflib.core.AttributeName;
 import org.cip4.jdflib.core.JDFConstants;
@@ -50,17 +51,25 @@ import org.cip4.jdflib.util.NumberFormatter;
 import org.cip4.jdflib.util.StringUtil;
 
 /**
+ * Wrapper for the PrintTalk {@code Price} element.
  *
- * @author rainer prosi
- * @date Jan 3, 2011
+ * <p>
+ * This wrapper supports both enum-based and free-text setters for schema-driven price typing.
+ * </p>
  */
 public class Price extends AbstractPrintTalk
 {
-	/** */
+	private static final Log log = LogFactory.getLog(Price.class);
+
+	/** Local name of this element. */
 	public static final String ELEMENT_PRICE = "Price";
 	/** */
 	public static final String ATTR_PRICE = "Price";
-	/** */
+	/**
+	 * @deprecated PrintTalk 2.1 deprecated {@code UnitPrice}; calculate it from {@code Amount},
+	 *             {@code Price}, and {@code Additional}.
+	 */
+	@Deprecated
 	public static final String ATTR_UNITPRICE = "UnitPrice";
 	/** */
 	public static final String ATTR_AMOUNT = "Amount";
@@ -75,6 +84,11 @@ public class Price extends AbstractPrintTalk
 
 	static int currencyPrecision = getPrecision();
 
+	/**
+	 * Returns the default currency precision from the current locale.
+	 *
+	 * @return default fraction digits, or {@code 2} on fallback
+	 */
 	public static int getPrecision()
 	{
 		try
@@ -83,33 +97,53 @@ public class Price extends AbstractPrintTalk
 		}
 		catch (final Exception x)
 		{
-			LogFactory.getLog(Price.class).error("Cannot create  precisison", x);
+			log.error("Cannot create  precisison", x);
 			return 2;
 		}
 	}
 
 	/**
-	 * PrintTalk 1.5 priceType enum
-	 *
+	 * Typed values for {@code PriceType}.
 	 */
 	public enum EnumPriceType
 	{
-		Discount, DownPayment, Handling, Markup, Other, Product, Shipping, Subtotal, Total
+		/** Discount amount. */
+		Discount,
+		/** Down payment amount. */
+		DownPayment,
+		/** Handling amount. */
+		Handling,
+		/** Markup amount. */
+		Markup,
+		/** Other amount. */
+		Other,
+		/** Prepaid amount. */
+		Prepaid,
+		/** Product amount. */
+		Product,
+		/** Shipping amount. */
+		Shipping,
+		/** Subtotal amount. */
+		Subtotal,
+		/** Total amount. */
+		Total
 	}
 
-	/**
-	 * PrintTalk 1.5 priceType enum
-	 *
-	 */
+	/** Typed values for {@code TaxType}. */
 	public enum EnumTaxType
 	{
-		Gross, Net, Tax
+		/** Gross value. */
+		Gross,
+		/** Net value. */
+		Net,
+		/** Tax value. */
+		Tax
 	}
 
 	/**
+	 * Returns {@code PriceType} as enum.
 	 *
-	 *
-	 * @return
+	 * @return parsed enum value, or {@code null} if missing/invalid
 	 */
 	public EnumPriceType getPriceTypeEnum()
 	{
@@ -125,9 +159,9 @@ public class Price extends AbstractPrintTalk
 	}
 
 	/**
+	 * Returns {@code TaxType} as enum.
 	 *
-	 *
-	 * @return
+	 * @return parsed enum value, or {@code null} if missing/invalid
 	 */
 	public EnumTaxType getTaxType()
 	{
@@ -143,9 +177,9 @@ public class Price extends AbstractPrintTalk
 	}
 
 	/**
+	 * Sets the {@code TaxType} attribute.
 	 *
-	 * @param taxType
-	 *
+	 * @param taxType tax type to set; {@code null} removes the attribute
 	 */
 	public void setTaxType(final EnumTaxType taxType)
 	{
@@ -153,9 +187,9 @@ public class Price extends AbstractPrintTalk
 	}
 
 	/**
+	 * Returns {@code PriceType} as raw string.
 	 *
-	 *
-	 * @return
+	 * @return raw value, or {@code null}
 	 */
 	public String getPriceTypeString()
 	{
@@ -163,10 +197,9 @@ public class Price extends AbstractPrintTalk
 	}
 
 	/**
+	 * Sets {@code PriceType} using enum values.
 	 *
-	 *
-	 * @param priceType
-	 *
+	 * @param priceType typed price type
 	 */
 	public void setPriceType(final EnumPriceType priceType)
 	{
@@ -174,10 +207,9 @@ public class Price extends AbstractPrintTalk
 	}
 
 	/**
+	 * Sets {@code PriceType} using a raw schema token.
 	 *
-	 *
-	 * @param priceType
-	 *
+	 * @param priceType raw price type value
 	 */
 	public void setPriceType(final String priceType)
 	{
@@ -188,7 +220,7 @@ public class Price extends AbstractPrintTalk
 	 *
 	 * get the precision for currency
 	 *
-	 * @return
+	 * @return value
 	 */
 	public static int getCurrencyPrecision()
 	{
@@ -210,7 +242,7 @@ public class Price extends AbstractPrintTalk
 
 	/**
 	 *
-	 * @param theElement
+	 * @param theElement parameter value
 	 */
 	public Price(final KElement theElement)
 	{
@@ -221,7 +253,7 @@ public class Price extends AbstractPrintTalk
 	 *
 	 * get the parent Pricing
 	 *
-	 * @return
+	 * @return value
 	 */
 	public Pricing getParentPricing()
 	{
@@ -231,7 +263,7 @@ public class Price extends AbstractPrintTalk
 	/**
 	 * set the price
 	 *
-	 * @param price
+	 * @param price parameter value
 	 */
 	public void setPrice(final double price)
 	{
@@ -250,10 +282,13 @@ public class Price extends AbstractPrintTalk
 	}
 
 	/**
-	 * set the price per unit
+	 * Sets {@code UnitPrice}.
 	 *
-	 * @param price
+	 * @param price unit price value
+	 * @deprecated PrintTalk 2.1 deprecated {@code UnitPrice}; calculate it from {@code Amount},
+	 *             {@code Price}, and {@code Additional}.
 	 */
+	@Deprecated
 	public void setUnitPrice(final double price)
 	{
 		final String amount = new NumberFormatter().formatDouble(price, currencyPrecision);
@@ -261,10 +296,13 @@ public class Price extends AbstractPrintTalk
 	}
 
 	/**
-	 * get the price per unit
+	 * Gets {@code UnitPrice}.
 	 *
-	 * @return price
+	 * @return unit price value
+	 * @deprecated PrintTalk 2.1 deprecated {@code UnitPrice}; calculate it from {@code Amount},
+	 *             {@code Price}, and {@code Additional}.
 	 */
+	@Deprecated
 	public double getUnitPrice()
 	{
 		return theElement.getRealAttribute(ATTR_UNITPRICE, null, 0.0);
@@ -273,7 +311,7 @@ public class Price extends AbstractPrintTalk
 	/**
 	 * set amount
 	 *
-	 * @param price
+	 * @param amount amount value
 	 */
 	public void setAmount(final double amount)
 	{
@@ -292,7 +330,7 @@ public class Price extends AbstractPrintTalk
 
 	/**
 	 *
-	 * @param lineID
+	 * @param lineID parameter value
 	 */
 	public void setLineID(final String lineID)
 	{
@@ -301,7 +339,7 @@ public class Price extends AbstractPrintTalk
 
 	/**
 	 *
-	 * @param dropID
+	 * @param dropID parameter value
 	 */
 	public void setDropID(final String dropID)
 	{
@@ -349,7 +387,7 @@ public class Price extends AbstractPrintTalk
 
 	/**
 	 *
-	 * @param lineIDRefs
+	 * @param lineIDRefs parameter value
 	 */
 	public void setLineIDRefs(final VString lineIDRefs)
 	{
@@ -358,7 +396,7 @@ public class Price extends AbstractPrintTalk
 
 	/**
 	 *
-	 * @param lineIDRef
+	 * @param lineIDRef parameter value
 	 */
 	public void addLineIDRef(final String lineIDRef)
 	{
@@ -367,7 +405,7 @@ public class Price extends AbstractPrintTalk
 
 	/**
 	 *
-	 * @param itemRefs
+	 * @param itemRefs parameter value
 	 */
 	public void setItemRefs(final VString itemRefs)
 	{
@@ -376,7 +414,7 @@ public class Price extends AbstractPrintTalk
 
 	/**
 	 *
-	 * @param itemRefs
+	 * @param itemRefs parameter value
 	 */
 	public void addItemRef(final String itemRefs)
 	{
@@ -397,7 +435,7 @@ public class Price extends AbstractPrintTalk
 	/**
 	 * add the LineID of subPrice to LineIDRefs of this, ignoring duplicates
 	 *
-	 * @param subPrice
+	 * @param subPrice parameter value
 	 */
 	public void refPrice(final Price subPrice)
 	{
@@ -411,7 +449,7 @@ public class Price extends AbstractPrintTalk
 	/**
 	 * get the list of LineIDRefs
 	 *
-	 * @return
+	 * @return value
 	 */
 	public VString getLineIDRefs()
 	{
@@ -439,11 +477,11 @@ public class Price extends AbstractPrintTalk
 
 	/**
 	 *
-	 * @param baseAmount
-	 * @param basePrice
-	 * @param amount
-	 * @param price
-	 * @return
+	 * @param baseAmount parameter value
+	 * @param basePrice parameter value
+	 * @param amount parameter value
+	 * @param price parameter value
+	 * @return value
 	 */
 	public Additional addAdditional(final double baseAmount, final double basePrice, final double amount, final double price)
 	{
@@ -457,9 +495,9 @@ public class Price extends AbstractPrintTalk
 
 	/**
 	 *
-	 * @param amount
-	 * @param price
-	 * @return
+	 * @param amount parameter value
+	 * @param price parameter value
+	 * @return value
 	 */
 	public Additional addAdditional(final double amount, final double price)
 	{
@@ -480,7 +518,7 @@ public class Price extends AbstractPrintTalk
 	}
 
 	/**
-	 * @return
+	 * @return value
 	 *
 	 */
 	public String ensureLineID()

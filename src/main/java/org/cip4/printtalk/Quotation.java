@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2019 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2026 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -45,11 +45,7 @@ import org.cip4.jdflib.util.JDFDate;
 import org.cip4.jdflib.util.StringUtil;
 
 /**
- * Class represented Quotation business object.
- *
- * @author rainer prosi
- * @date Jan 3, 2011
- * @since PrintTalk 1.3
+ * Wrapper for the PrintTalk {@code Quotation} business object.
  */
 public class Quotation extends BusinessObject
 {
@@ -65,7 +61,7 @@ public class Quotation extends BusinessObject
 
 	/**
 	 *
-	 * @param theElement
+	 * @param theElement parameter value
 	 */
 	public Quotation(final KElement theElement)
 	{
@@ -76,7 +72,7 @@ public class Quotation extends BusinessObject
 	 * get or create MasterContract element
 	 *
 	 * @param contractID the new contractID
-	 * @return
+	 * @return value
 	 */
 	@Override
 	public MasterContract getCreateMasterContract(final String contractID)
@@ -88,7 +84,7 @@ public class Quotation extends BusinessObject
 	 * get the existing MasterContract element
 	 *
 	 *
-	 * @return
+	 * @return value
 	 */
 	@Override
 	public MasterContract getMasterContract()
@@ -108,7 +104,7 @@ public class Quotation extends BusinessObject
 	/**
 	 * get currency value
 	 *
-	 * @return
+	 * @return value
 	 * @deprecated now in pricing
 	 */
 	@Deprecated
@@ -120,7 +116,7 @@ public class Quotation extends BusinessObject
 	/**
 	 * set currency value
 	 *
-	 * @param currency
+	 * @param currency parameter value
 	 * @deprecated
 	 */
 	@Deprecated
@@ -132,7 +128,7 @@ public class Quotation extends BusinessObject
 	/**
 	 * get estimate value
 	 *
-	 * @return
+	 * @return value
 	 */
 	public boolean getEstimate()
 	{
@@ -142,7 +138,7 @@ public class Quotation extends BusinessObject
 	/**
 	 * set estimate value
 	 *
-	 * @param b
+	 * @param b parameter value
 	 */
 	public void setEstimate(final boolean b)
 	{
@@ -152,7 +148,7 @@ public class Quotation extends BusinessObject
 	/**
 	 * get expires value
 	 *
-	 * @return
+	 * @return value
 	 */
 	public JDFDate getExpires()
 	{
@@ -162,7 +158,7 @@ public class Quotation extends BusinessObject
 	/**
 	 * set expires value
 	 *
-	 * @param expires
+	 * @param expires parameter value
 	 */
 	public void setExpires(final JDFDate expires)
 	{
@@ -172,7 +168,7 @@ public class Quotation extends BusinessObject
 	/**
 	 * get ReorderID value
 	 *
-	 * @return
+	 * @return value
 	 */
 	public String getReorderID()
 	{
@@ -182,7 +178,7 @@ public class Quotation extends BusinessObject
 	/**
 	 * set ReorderID value
 	 *
-	 * @param s
+	 * @param s parameter value
 	 */
 	public void setReorderID(final String s)
 	{
@@ -192,7 +188,7 @@ public class Quotation extends BusinessObject
 	/**
 	 * set the expires dates
 	 *
-	 * @param i
+	 * @param days number of days from now
 	 */
 	public void setExpiresDays(final int days)
 	{
@@ -202,7 +198,7 @@ public class Quotation extends BusinessObject
 	/**
 	 * get ReplaceID value
 	 *
-	 * @return
+	 * @return value
 	 * @deprecated
 	 */
 	@Deprecated
@@ -214,7 +210,7 @@ public class Quotation extends BusinessObject
 	/**
 	 * set ReplaceID value
 	 *
-	 * @param s
+	 * @param s parameter value
 	 * @deprecated
 	 */
 	@Deprecated
@@ -226,7 +222,7 @@ public class Quotation extends BusinessObject
 	/**
 	 * create quote element
 	 *
-	 * @return
+	 * @return value
 	 */
 	public Quote appendQuote()
 	{
@@ -237,7 +233,7 @@ public class Quotation extends BusinessObject
 	 * get or create quote element
 	 *
 	 * @param n index of the quote
-	 * @return
+	 * @return value
 	 */
 	public Quote getCreateQuote(final int n)
 	{
@@ -247,7 +243,7 @@ public class Quotation extends BusinessObject
 	/**
 	 * get quote element
 	 *
-	 * @return
+	 * @return value
 	 */
 	public Quote getQuote()
 	{
@@ -257,7 +253,8 @@ public class Quotation extends BusinessObject
 	/**
 	 * get quote element
 	 *
-	 * @return
+	 * @param n quote index
+	 * @return value
 	 */
 	public Quote getQuote(final int n)
 	{
@@ -267,7 +264,7 @@ public class Quotation extends BusinessObject
 	/**
 	 * get quote element
 	 *
-	 * @return
+	 * @return value
 	 */
 	public Vector<Quote> getQuotes()
 	{

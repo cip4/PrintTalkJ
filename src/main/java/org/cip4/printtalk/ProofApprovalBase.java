@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2019 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2026 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -43,14 +43,13 @@ import org.cip4.jdflib.core.KElement;
  * Class represented ProofApprovalRequest business object.
  *
  * @author rainer prosi
- * @date Jan 3, 2011
  */
 public abstract class ProofApprovalBase extends BusinessObject
 {
 
 	/**
 	 *
-	 * @param theElement
+	 * @param theElement parameter value
 	 */
 	public ProofApprovalBase(final KElement theElement)
 	{
@@ -60,7 +59,7 @@ public abstract class ProofApprovalBase extends BusinessObject
 	/**
 	 * get job id ref value
 	 *
-	 * @return
+	 * @return value
 	 */
 	public String getJobIDRef()
 	{
@@ -70,7 +69,7 @@ public abstract class ProofApprovalBase extends BusinessObject
 	/**
 	 * set job id ref value
 	 *
-	 * @param s
+	 * @param s parameter value
 	 */
 	public void setJobIDRef(final String s)
 	{
@@ -79,7 +78,7 @@ public abstract class ProofApprovalBase extends BusinessObject
 
 	/**
 	 *
-	 * @return
+	 * @return value
 	 */
 	public KElement getCreateProofItem()
 	{
@@ -89,7 +88,7 @@ public abstract class ProofApprovalBase extends BusinessObject
 
 	/**
 	 *
-	 * @return
+	 * @return value
 	 */
 	public KElement getProofItem()
 	{

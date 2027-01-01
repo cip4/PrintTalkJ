@@ -44,26 +44,44 @@ import org.cip4.jdflib.util.JDFDate;
 import org.cip4.printtalk.PrintTalk.EnumBusinessObject;
 
 /**
+ * Base wrapper for concrete PrintTalk business object elements.
  *
- * @author rainer prosi
- * @date Jan 3, 2011
+ * <p>
+ * Request-scoped attributes such as {@code BusinessID}, {@code BusinessRefID}, and
+ * {@code ResponseProtocol} are exposed here because they belong to the parent {@code Request} element.
+ * </p>
  */
 public abstract class BusinessObject extends AbstractPrintTalk
 {
+	/** Request attribute name {@code BusinessRefID}. */
 	public static final String ATTR_BUSINESSREFID = "BusinessRefID";
+	/** Request attribute name {@code BusinessID}. */
 	public static final String ATTR_BUSINESSID = "BusinessID";
+	/** Generic attribute name {@code Currency}. */
 	public static final String ATTR_CURRENCY = PrintTalkConstants.Currency;
+	/** Generic attribute name {@code Expires}. */
 	public static final String ATTR_EXPIRES = "Expires";
+	/** Request attribute name {@code ResponseProtocol}. */
 	public static final String ATTR_RESPONSEPROTOCOL = "ResponseProtocol";
 
+	/** Common result values used by response business objects. */
 	public enum EnumResult
 	{
-		Accepted, AcceptedWaiting, Rejected
+		/** Accepted. */
+		Accepted,
+		/** Accepted, but waiting for further processing. */
+		AcceptedWaiting,
+		/** Rejected. */
+		Rejected
 	}
 
+	/** Update methods used by content delivery payloads. */
 	public enum EnumUpdateMethod
 	{
-		Add, Replace
+		/** Add missing content. */
+		Add,
+		/** Replace existing content. */
+		Replace
 	}
 
 	/**
@@ -71,15 +89,20 @@ public abstract class BusinessObject extends AbstractPrintTalk
 	 */
 	public enum EnumResponseProtocol
 	{
-		Asynchronous, Unidirectional, Both
+		/** Asynchronous responses only. */
+		Asynchronous,
+		/** Synchronous unidirectional responses only. */
+		Unidirectional,
+		/** Either asynchronous or unidirectional response is acceptable. */
+		Both
 	}
 
 	/**
 	 * note that it is not necessarily always legal to add a JDF to an arbitrary bo
 	 *
-	 * @param rootName
-	 * @param iSkip
-	 * @return
+	 * @param rootName requested root element name
+	 * @param iSkip child index to create
+	 * @return created root element
 	 * @deprecated use the xjdf methods of the appropriate business objects
 	 */
 	@Deprecated
@@ -93,8 +116,9 @@ public abstract class BusinessObject extends AbstractPrintTalk
 	}
 
 	/**
+	 * Creates a wrapper for a concrete business object element.
 	 *
-	 * @param theElement
+	 * @param theElement element to wrap
 	 */
 	public BusinessObject(final KElement theElement)
 	{
@@ -112,7 +136,7 @@ public abstract class BusinessObject extends AbstractPrintTalk
 	 * get the existing MasterContract element
 	 *
 	 *
-	 * @return
+	 * @return value
 	 */
 	MasterContract getMasterContract()
 	{
@@ -124,7 +148,7 @@ public abstract class BusinessObject extends AbstractPrintTalk
 	 * get the existing MasterContract/@ContractID
 	 *
 	 *
-	 * @return
+	 * @return value
 	 */
 	String getMasterContractID()
 	{
@@ -144,8 +168,9 @@ public abstract class BusinessObject extends AbstractPrintTalk
 	}
 
 	/**
+	 * Returns {@code Request/@BusinessID}.
 	 *
-	 * @return id
+	 * @return business ID, or {@code null} if missing
 	 */
 	public String getBusinessID()
 	{
@@ -157,8 +182,9 @@ public abstract class BusinessObject extends AbstractPrintTalk
 	}
 
 	/**
+	 * Sets {@code Request/@BusinessID}.
 	 *
-	 * @param id
+	 * @param id business ID to set
 	 */
 	public void setBusinessID(final String id)
 	{
@@ -170,8 +196,9 @@ public abstract class BusinessObject extends AbstractPrintTalk
 	}
 
 	/**
+	 * Returns the parent {@code Request} element of this business object.
 	 *
-	 * @return
+	 * @return request element, or {@code null} if unavailable
 	 */
 	public KElement getRequest()
 	{
@@ -179,8 +206,9 @@ public abstract class BusinessObject extends AbstractPrintTalk
 	}
 
 	/**
+	 * Returns {@code Request/@BusinessRefID}.
 	 *
-	 * @return id
+	 * @return referenced business ID, or {@code null} if missing
 	 */
 	public String getBusinessRefID()
 	{
@@ -192,8 +220,14 @@ public abstract class BusinessObject extends AbstractPrintTalk
 	}
 
 	/**
+	 * Returns {@code Request/@CustomerProjectID}.
 	 *
-	 * @return
+	 * <p>
+	 * Note: this wrapper supports the attribute for compatibility with the PrintTalk 2.2 text
+	 * specification, even though it is not declared in the supplied XSD.
+	 * </p>
+	 *
+	 * @return customer project ID, or {@code null}
 	 */
 	public String getCustomerProjectID()
 	{
@@ -202,8 +236,13 @@ public abstract class BusinessObject extends AbstractPrintTalk
 	}
 
 	/**
+	 * Sets {@code Request/@CustomerProjectID}.
 	 *
-	 * @param coid
+	 * <p>
+	 * Note: this wrapper writes the attribute even though it is not declared in the supplied XSD.
+	 * </p>
+	 *
+	 * @param coid customer project ID
 	 */
 	public void setCustomerProjectID(final String coid)
 	{
@@ -230,8 +269,9 @@ public abstract class BusinessObject extends AbstractPrintTalk
 	}
 
 	/**
+	 * Sets {@code Request/@BusinessRefID}.
 	 *
-	 * @param id
+	 * @param id referenced business ID
 	 */
 	public void setBusinessRefID(final String id)
 	{
@@ -244,8 +284,9 @@ public abstract class BusinessObject extends AbstractPrintTalk
 	}
 
 	/**
+	 * Sets {@code Request/@DescriptiveName}.
 	 *
-	 * @param id
+	 * @param desc descriptive text
 	 */
 	@Override
 	public void setDescriptiveName(final String desc)
@@ -293,8 +334,9 @@ public abstract class BusinessObject extends AbstractPrintTalk
 	}
 
 	/**
+	 * Sets {@code BusinessRefID} to the {@code BusinessID} of another PrintTalk payload.
 	 *
-	 * @param ref the bo to reference
+	 * @param ref payload containing the referenced business object
 	 */
 	public void setRef(final PrintTalk ref)
 	{
@@ -305,11 +347,11 @@ public abstract class BusinessObject extends AbstractPrintTalk
 	}
 
 	/**
-	 * factory method for printtalk business objects
+	 * Creates the concrete wrapper matching a business object element name.
 	 *
-	 * @param e
-	 * @return
-	 * @throws IllegalArgumentException if the element is not a business object
+	 * @param e business object element
+	 * @return typed wrapper instance
+	 * @throws IllegalArgumentException if the element name is not supported
 	 */
 	static BusinessObject getBusinessObject(final KElement e)
 	{
@@ -378,18 +420,6 @@ public abstract class BusinessObject extends AbstractPrintTalk
 		{
 			businessObject = new StockLevelResponse(e);
 		}
-		else if (EnumBusinessObject.ReturnJob.name().equals(boName))
-		{
-			businessObject = new ReturnJob(e);
-		}
-		else if (EnumBusinessObject.ArtDeliveryRequest.name().equals(boName))
-		{
-			businessObject = new ArtDeliveryRequest(e);
-		}
-		else if (EnumBusinessObject.ArtDeliveryResponse.name().equals(boName))
-		{
-			businessObject = new ArtDeliveryResponse(e);
-		}
 		else
 		{
 			throw new IllegalArgumentException("BusinessObject type not yet implemented: " + boName);
@@ -398,9 +428,10 @@ public abstract class BusinessObject extends AbstractPrintTalk
 	}
 
 	/**
-	 * set the expires dates
+	 * Utility to create an expiration date offset by whole days.
 	 *
-	 * @param i
+	 * @param days number of days from now
+	 * @return calculated date at default hour
 	 */
 	JDFDate getExpirationDays(final int days)
 	{

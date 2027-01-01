@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2024 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2026 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -53,20 +53,19 @@ import org.cip4.printtalk.StockLevelRequest.EnumAvailability;
 
 /**
  * Wrapper for the PrintTalk {@code StockLevel} element.
- *
  */
 public class StockLevel extends AbstractPrintTalk implements IMatches
 {
-	/** **/
+	/** Local name of this element. */
 	public final static String ELEMENT_STOCKLEVEL = "StockLevel";
-	/** **/
+	/** Attribute name {@code ProductionDuration}. */
 	public final static String ATTR_PRODUCTIONDURATION = "ProductionDuration";
-	/** **/
+	/** Attribute name {@code LotID}. */
 	public final static String ATTR_LOT = "LotID";
 
 	/**
 	 *
-	 * @param theElement
+	 * @param theElement parameter value
 	 */
 	public StockLevel(final KElement theElement)
 	{
@@ -118,9 +117,10 @@ public class StockLevel extends AbstractPrintTalk implements IMatches
 	}
 
 	/**
+	 * Legacy alias for {@link #setExternalID(String)}.
 	 *
-	 * @param productID
-	 * @deprecated use setExteralID
+	 * @param productID external identifier value
+	 * @deprecated use {@link #setExternalID(String)}
 	 */
 	@Deprecated
 	public void setProductID(final String productID)
@@ -129,8 +129,9 @@ public class StockLevel extends AbstractPrintTalk implements IMatches
 	}
 
 	/**
+	 * Sets {@code @ExternalID}.
 	 *
-	 * @param productID
+	 * @param productID external identifier value
 	 */
 	public void setExternalID(final String productID)
 	{
@@ -138,8 +139,9 @@ public class StockLevel extends AbstractPrintTalk implements IMatches
 	}
 
 	/**
+	 * Returns {@code @ExternalID}.
 	 *
-	 * @return
+	 * @return external identifier value, or {@code null}
 	 */
 	public String getExternalID()
 	{
@@ -147,9 +149,10 @@ public class StockLevel extends AbstractPrintTalk implements IMatches
 	}
 
 	/**
+	 * Legacy alias that first reads {@code @ProductID} then falls back to {@code @ExternalID}.
 	 *
-	 * @return
-	 * @deprecated use getExternalID
+	 * @return product identifier value, or {@code null}
+	 * @deprecated use {@link #getExternalID()}
 	 */
 	@Deprecated
 	public String getProductID()
@@ -162,10 +165,8 @@ public class StockLevel extends AbstractPrintTalk implements IMatches
 
 	/**
 	 *
-	 * @return
-	 * @deprecated
+	 * @return value
 	 */
-	@Deprecated
 	public String getLot()
 	{
 		return getAttribute(ATTR_LOT);
@@ -173,7 +174,7 @@ public class StockLevel extends AbstractPrintTalk implements IMatches
 
 	/**
 	 *
-	 * @return
+	 * @return value
 	 */
 	public String getLotID()
 	{
@@ -182,10 +183,8 @@ public class StockLevel extends AbstractPrintTalk implements IMatches
 
 	/**
 	 *
-	 * @param lot
-	 * @deprecated
+	 * @param lot parameter value
 	 */
-	@Deprecated
 	public void setLot(final String lot)
 	{
 		setAttribute(ATTR_LOT, lot);
@@ -193,7 +192,7 @@ public class StockLevel extends AbstractPrintTalk implements IMatches
 
 	/**
 	 *
-	 * @param lot
+	 * @param lot parameter value
 	 */
 	public void setLotID(final String lot)
 	{
@@ -202,7 +201,7 @@ public class StockLevel extends AbstractPrintTalk implements IMatches
 
 	/**
 	 *
-	 * @return
+	 * @return value
 	 */
 	public int getAmount()
 	{
@@ -211,7 +210,7 @@ public class StockLevel extends AbstractPrintTalk implements IMatches
 
 	/**
 	 *
-	 * @param amount
+	 * @param amount parameter value
 	 */
 	public void setAmount(final int amount)
 	{
@@ -220,7 +219,7 @@ public class StockLevel extends AbstractPrintTalk implements IMatches
 
 	/**
 	 *
-	 * @return
+	 * @return value
 	 */
 	public JDFDuration getProductionDuration()
 	{
@@ -229,7 +228,7 @@ public class StockLevel extends AbstractPrintTalk implements IMatches
 
 	/**
 	 *
-	 * @param dur
+	 * @param dur parameter value
 	 */
 	public void setProductionDuration(final JDFDuration dur)
 	{
@@ -239,7 +238,7 @@ public class StockLevel extends AbstractPrintTalk implements IMatches
 	/**
 	 *
 	 *
-	 * @return
+	 * @return value
 	 */
 	public Price getPrice()
 	{
@@ -250,7 +249,7 @@ public class StockLevel extends AbstractPrintTalk implements IMatches
 	/**
 	 *
 	 *
-	 * @return
+	 * @return value
 	 */
 	public JDFLocation getLocation()
 	{
@@ -260,7 +259,7 @@ public class StockLevel extends AbstractPrintTalk implements IMatches
 	/**
 	 *
 	 *
-	 * @return
+	 * @return value
 	 */
 	public JDFLocation appendLocation()
 	{
@@ -270,7 +269,7 @@ public class StockLevel extends AbstractPrintTalk implements IMatches
 	/**
 	 *
 	 *
-	 * @return
+	 * @return value
 	 */
 	public Price getCreatePrice()
 	{
@@ -322,7 +321,7 @@ public class StockLevel extends AbstractPrintTalk implements IMatches
 	/**
 	 * get availability value
 	 *
-	 * @return
+	 * @return value
 	 */
 	public EnumAvailability getAvailability()
 	{
@@ -332,7 +331,7 @@ public class StockLevel extends AbstractPrintTalk implements IMatches
 	/**
 	 * set availability value
 	 *
-	 * @param availability
+	 * @param availability parameter value
 	 */
 	public void setAvailability(final EnumAvailability availability)
 	{

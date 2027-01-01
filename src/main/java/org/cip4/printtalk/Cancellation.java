@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2013 The International Cooperation for the Integration of 
+ * Copyright (c) 2001-2026 The International Cooperation for the Integration of 
  * Processes in  Prepress, Press and Postpress (CIP4).  All rights 
  * reserved.
  *
@@ -73,14 +73,13 @@ import org.cip4.jdflib.core.KElement;
 /**
  * 
  * @author rainer prosi
- * @date Jan 3, 2011
  */
 public class Cancellation extends BusinessObject
 {
 
 	/**
 	 * 
-	 * @param theElement
+	 * @param theElement parameter value
 	 */
 	public Cancellation(KElement theElement)
 	{
@@ -89,7 +88,7 @@ public class Cancellation extends BusinessObject
 
 	/**
 	 * get job id ref value
-	 * @return
+	 * @return value
 	 */
 	public String getJobIDRef()
 	{
@@ -98,7 +97,7 @@ public class Cancellation extends BusinessObject
 
 	/**
 	 * set job id ref value
-	 * @param s
+	 * @param s parameter value
 	 */
 	public void setJobIDRef(String s)
 	{

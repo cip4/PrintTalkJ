@@ -49,45 +49,66 @@ import org.cip4.jdflib.util.JDFDate;
 import org.cip4.jdflib.util.StringUtil;
 
 /**
- * Class represented Payment element.
+ * Wrapper for the PrintTalk {@code Payment} element.
  *
- * @since PrintTalk 1.3
+ * <p>
+ * The element can contain {@code xjdf:Comment}, {@code xjdf:Contact}, and repeatable
+ * {@code xjdf:GeneralID} children.
+ * </p>
  */
 public class Payment extends AbstractPrintTalk
 {
-	/** */
+	/** Local name of this element. */
 	public final static String ELEMENT_PAYMENT = "Payment";
 
+	/** Legacy alias kept for compatibility. */
 	@Deprecated
 	public final static String ELEMENT_PAYTERM = "PayTerm";
 
-	/** */
+	/** Attribute name {@code PaymentType}. */
 	public final static String ATTR_PAYMENT_TYPE = "PaymentType";
+	/** Attribute name {@code IsPaid}. */
 	public final static String ATTR_ISPAID = "IsPaid";
+	/** Attribute name {@code PaymentTypeDetails}. */
 	public final static String ATTR_PAYMENT_TYPE_DETAILS = "PaymentTypeDetails";
 
-	/** */
-	public final static String ELEMENT_CREDITCARD = "CreditCard";
-	/** */
+	/** Attribute name {@code Authorization}. */
 	public final static String ATTR_AUTHORIZATION = "Authorization";
-	/** */
+	/** Attribute name {@code AuthorizationExpires}. */
 	public final static String ATTR_AUTHORIZATIONEXPIRES = "AuthorizationExpires";
-	/** */
+	/** Legacy payment number attribute kept for compatibility reads. */
 	@Deprecated
 	public final static String ATTR_NUMBER = "Number";
-	/** */
+	/** Attribute name {@code Type}. */
 	public final static String ATTR_TYPE = "Type";
-	/** */
+	/** Date format used by this wrapper when writing expiry helpers. */
 	public final static String FORMAT_YEARMONTH = "yyyy-MM";
 
+	/** Supported schema values of {@code PaymentType}. */
 	public enum EnumPaymentType
 	{
-		BankTransfer, Contract, CreditCard, DebitCard, DigitalCurrency, Invoice, PaymentProvider, Other
+		/** Bank transfer payment. */
+		BankTransfer,
+		/** Payment by contract terms. */
+		Contract,
+		/** Credit card payment. */
+		CreditCard,
+		/** Debit card payment. */
+		DebitCard,
+		/** Digital currency payment. */
+		DigitalCurrency,
+		/** Invoice-based payment. */
+		Invoice,
+		/** External payment provider payment. */
+		PaymentProvider,
+		/** Other payment type. */
+		Other
 	}
 
 	/**
+	 * Creates a payment wrapper.
 	 *
-	 * @param theElement
+	 * @param theElement element to wrap
 	 */
 	public Payment(final KElement theElement)
 	{
@@ -97,7 +118,7 @@ public class Payment extends AbstractPrintTalk
 	/**
 	 * get pay term value
 	 *
-	 * @return
+	 * @return value
 	 */
 	public String getPayTerm()
 	{
@@ -107,7 +128,7 @@ public class Payment extends AbstractPrintTalk
 	/**
 	 * set pay term value
 	 *
-	 * @param s
+	 * @param s parameter value
 	 */
 	public void setPayTerm(final String s)
 	{
@@ -117,19 +138,8 @@ public class Payment extends AbstractPrintTalk
 	}
 
 	/**
-	 * create credit card element
 	 *
-	 * @return
-	 */
-	@Deprecated
-	public CreditCard getCreateCreditCard()
-	{
-		return new CreditCard(getCreateElement(CreditCard.ELEMENT_CREDITCARD));
-	}
-
-	/**
-	 *
-	 * @return
+	 * @return value
 	 */
 	public JDFContact getCreateContact()
 	{
@@ -138,7 +148,7 @@ public class Payment extends AbstractPrintTalk
 
 	/**
 	 *
-	 * @return
+	 * @return value
 	 */
 	public JDFContact getContact()
 	{
@@ -146,20 +156,9 @@ public class Payment extends AbstractPrintTalk
 	}
 
 	/**
-	 * get credit card element
-	 *
-	 * @return
-	 */
-	@Deprecated
-	public CreditCard getCreditCard()
-	{
-		return new CreditCard(getElement(CreditCard.ELEMENT_CREDITCARD));
-	}
-
-	/**
 	 * get authorization value
 	 *
-	 * @return
+	 * @return value
 	 */
 	public String getAuthorization()
 	{
@@ -169,7 +168,7 @@ public class Payment extends AbstractPrintTalk
 	/**
 	 * set authorization value
 	 *
-	 * @param s
+	 * @param s parameter value
 	 */
 	public void setAuthorization(final String s)
 	{
@@ -179,7 +178,7 @@ public class Payment extends AbstractPrintTalk
 	/**
 	 * get authorization expires value
 	 *
-	 * @return
+	 * @return value
 	 */
 	public JDFDate getAuthorizationExpires()
 	{
@@ -198,7 +197,7 @@ public class Payment extends AbstractPrintTalk
 	/**
 	 * set authorization expires value
 	 *
-	 * @param expires
+	 * @param expires parameter value
 	 */
 	public void setAuthorizationExpires(final JDFDate expires)
 	{
@@ -208,7 +207,7 @@ public class Payment extends AbstractPrintTalk
 	/**
 	 * get expires value
 	 *
-	 * @return
+	 * @return value
 	 */
 	public JDFDate getExpires()
 	{
@@ -227,7 +226,7 @@ public class Payment extends AbstractPrintTalk
 	/**
 	 * set expires value
 	 *
-	 * @param expires
+	 * @param expires parameter value
 	 */
 	public void setExpires(final JDFDate expires)
 	{
@@ -237,7 +236,7 @@ public class Payment extends AbstractPrintTalk
 	/**
 	 * get number value
 	 *
-	 * @return
+	 * @return value
 	 */
 	public String getNumber()
 	{
@@ -248,13 +247,19 @@ public class Payment extends AbstractPrintTalk
 	/**
 	 * set number value
 	 *
-	 * @param s
+	 * @param number payment number
 	 */
 	public void setNumber(final String number)
 	{
 		setGeneralID("CardNumber", number);
 	}
 
+	/**
+	 * Returns the first {@code xjdf:GeneralID/@IDValue} for a given {@code @IDUsage}.
+	 *
+	 * @param idUsage ID usage key to find
+	 * @return matching ID value, or {@code null}
+	 */
 	public String getGeneralID(final String idUsage)
 	{
 		final List<KElement> v = this.theElement.getChildArray_KElement(ElementName.GENERALID, null, new JDFAttributeMap(AttributeName.IDUSAGE, idUsage), true, 0);
@@ -262,6 +267,12 @@ public class Payment extends AbstractPrintTalk
 		return jdfGeneralID == null ? null : jdfGeneralID.getNonEmpty(AttributeName.IDVALUE);
 	}
 
+	/**
+	 * Upserts one {@code xjdf:GeneralID} by {@code @IDUsage} and removes duplicates.
+	 *
+	 * @param idUsage ID usage key
+	 * @param idValue ID value to set, or {@code null} to remove
+	 */
 	public void setGeneralID(final String idUsage, final String idValue)
 	{
 		final List<KElement> v = this.theElement.getChildArray_KElement(ElementName.GENERALID, null, new JDFAttributeMap(AttributeName.IDUSAGE, idUsage), true, 0);
@@ -289,6 +300,12 @@ public class Payment extends AbstractPrintTalk
 		}
 	}
 
+	/**
+	 * Appends a new {@code xjdf:GeneralID} child.
+	 *
+	 * @param idUsage value of {@code @IDUsage}
+	 * @param idValue value of {@code @IDValue}
+	 */
 	public void appendGeneralID(final String idUsage, final String idValue)
 	{
 		final KElement gid = appendXJDFElement(ElementName.GENERALID);
@@ -297,10 +314,9 @@ public class Payment extends AbstractPrintTalk
 	}
 
 	/**
+	 * Sets the {@code PaymentType} attribute.
 	 *
-	 *
-	 * @param priceType
-	 *
+	 * @param payType payment type to set; {@code null} removes the attribute
 	 */
 	public void setPaymentType(final EnumPaymentType payType)
 	{
@@ -308,9 +324,9 @@ public class Payment extends AbstractPrintTalk
 	}
 
 	/**
+	 * Returns the enum value of {@code PaymentType}.
 	 *
-	 *
-	 * @return
+	 * @return payment type, or {@code null} if missing or invalid
 	 */
 	public EnumPaymentType getPaymentType()
 	{

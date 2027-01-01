@@ -1,7 +1,7 @@
 /**
  * The CIP4 Software License, Version 1.0
  *
- * Copyright (c) 2001-2012 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
+ * Copyright (c) 2001-2026 The International Cooperation for the Integration of Processes in Prepress, Press and Postpress (CIP4). All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
  *
@@ -40,51 +40,29 @@ import org.cip4.jdflib.core.ElementName;
 import org.cip4.jdflib.core.KElement;
 
 /**
- * Class represented ProofApprovalResponse business object.
+ * Class representing the ProofApprovalResponse business object.
+ *
+ * Proof items are handled through {@link #getCreateProofItem()} and
+ * {@link #getProofItem()} inherited from {@link ProofApprovalBase}.
  *
  * @author rainer prosi
- * @date Jan 3, 2011
  */
 public class ProofApprovalResponse extends ProofApprovalBase
 {
 	/**
+	 * Creates a proof-approval response wrapper.
 	 *
-	 * @param theElement
-	 * @deprecated
+	 * @param theElement element to wrap
 	 */
-	@Deprecated
 	public ProofApprovalResponse(final KElement theElement)
 	{
 		super(theElement);
 	}
 
 	/**
-	 * create proof request element
+	 * Gets or creates the optional {@code xjdf:ApprovalDetails} child.
 	 *
-	 * @return
-	 * @deprecated
-	 */
-	@Deprecated
-	public ProofResponse getCreateProofResponse()
-	{
-		return new ProofResponse(getCreateElement(ProofResponse.ELEMENT_PROOFRESPONSE));
-	}
-
-	/**
-	 * get proof request element
-	 *
-	 * @return
-	 * @deprecated
-	 */
-	@Deprecated
-	public ProofResponse getProofResponse()
-	{
-		return new ProofResponse(getElement(ProofResponse.ELEMENT_PROOFRESPONSE));
-	}
-
-	/**
-	 *
-	 * @return
+	 * @return approval-details element
 	 */
 	public KElement getCreateApprovalDetails()
 	{
@@ -93,8 +71,9 @@ public class ProofApprovalResponse extends ProofApprovalBase
 	}
 
 	/**
+	 * Returns the optional {@code xjdf:ApprovalDetails} child.
 	 *
-	 * @return
+	 * @return approval-details element, or {@code null}
 	 */
 	public KElement getApprovalDetails()
 	{

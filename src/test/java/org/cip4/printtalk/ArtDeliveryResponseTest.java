@@ -36,11 +36,9 @@
  */
 package org.cip4.printtalk;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import org.cip4.printtalk.BusinessObject.EnumResult;
-import org.cip4.printtalk.PrintTalk.EnumBusinessObject;
-import org.junit.jupiter.api.Disabled;
+import org.cip4.jdflib.core.KElement;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -55,11 +53,11 @@ public class ArtDeliveryResponseTest extends PrintTalkTestCase
 	 *
 	 */
 	@Test
-	public void testgetPrintTalk()
+	public void testFactoryRejectsArtDeliveryResponseElement()
 	{
 		final PrintTalk printTalk = new PrintTalk();
-		final ArtDeliveryResponse po = (ArtDeliveryResponse) printTalk.appendRequest(EnumBusinessObject.ArtDeliveryResponse, null);
-		assertEquals(printTalk, po.getPrintTalk());
+		final KElement unsupported = printTalk.getCreateElement("ArtDeliveryResponse");
+		assertThrows(IllegalArgumentException.class, () -> BusinessObject.getBusinessObject(unsupported));
 	}
 
 	/**
@@ -67,14 +65,11 @@ public class ArtDeliveryResponseTest extends PrintTalkTestCase
 	 *
 	 */
 	@Test
-	@Disabled
-	public void testValidResponse()
+	public void testGetBusinessObjectRejectsArtDeliveryResponseInRequest()
 	{
 		final PrintTalk printTalk = new PrintTalk();
-		final ArtDeliveryResponse adr = (ArtDeliveryResponse) printTalk.appendRequest(EnumBusinessObject.ArtDeliveryResponse, null);
-		adr.setResult(EnumResult.Accepted);
-		printTalk.cleanUp();
-		reparse(adr, false);
+		printTalk.getCreateElement(PrintTalkConstants.Request).appendElement("ArtDeliveryResponse");
+		assertThrows(IllegalArgumentException.class, () -> printTalk.getBusinessObject());
 	}
 
 }
